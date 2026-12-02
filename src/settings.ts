@@ -1,4 +1,5 @@
 import { PluginSettingTab, Setting, type App, type Plugin } from "obsidian";
+import { t } from "./i18n";
 
 export type VisualIntensity = "subtle" | "balanced" | "rich";
 export type DividerStyle =
@@ -230,7 +231,7 @@ export class CrispCraftSettingTab extends PluginSettingTab {
     this.containerEl.replaceChildren();
     this.customAccentSetting = null;
 
-    addBrandHeader(this.containerEl, "Crisp Craft", "让笔记好看，也好读");
+    addBrandHeader(this.containerEl, "Crisp Craft", t("让笔记好看，也好读", "Make notes look good and read well"));
 
     this.displayGlobal();
     this.displayDivider();
@@ -248,10 +249,10 @@ export class CrispCraftSettingTab extends PluginSettingTab {
   }
 
   private displayGlobal(): void {
-    addGroupHeading(this.containerEl, "全局");
+    addGroupHeading(this.containerEl, t("全局", "Global"));
     addToggleSetting(
       this.containerEl,
-      "启用 Crisp Craft",
+      t("启用 Crisp Craft", "Enable Crisp Craft"),
       this.plugin.settings.enabled,
       async (enabled) => {
         await this.save(() => {
@@ -261,12 +262,12 @@ export class CrispCraftSettingTab extends PluginSettingTab {
     );
     addDropdownSetting(
       this.containerEl,
-      "视觉强度",
+      t("视觉强度", "Visual intensity"),
       this.plugin.settings.intensity,
       [
-        ["subtle", "轻柔"],
-        ["balanced", "均衡"],
-        ["rich", "浓郁"],
+        ["subtle", t("轻柔", "Subtle")],
+        ["balanced", t("均衡", "Balanced")],
+        ["rich", t("浓郁", "Rich")],
       ],
       async (intensity) => {
         await this.save(() => {
@@ -277,10 +278,10 @@ export class CrispCraftSettingTab extends PluginSettingTab {
   }
 
   private displayDivider(): void {
-    addGroupHeading(this.containerEl, "分隔线");
+    addGroupHeading(this.containerEl, t("分隔线", "Dividers"));
     addToggleSetting(
       this.containerEl,
-      "启用分隔线",
+      t("启用分隔线", "Enable dividers"),
       this.plugin.settings.divider.enabled,
       async (enabled) => {
         await this.save(() => {
@@ -290,15 +291,15 @@ export class CrispCraftSettingTab extends PluginSettingTab {
     );
     addDropdownSetting(
       this.containerEl,
-      "默认样式",
+      t("默认样式", "Default style"),
       this.plugin.settings.divider.defaultStyle,
       [
-        ["wave", "波纹"],
-        ["minimal", "极简"],
-        ["dots", "圆点"],
-        ["brush", "笔刷"],
-        ["tape", "胶带"],
-        ["glass", "玻璃"],
+        ["wave", t("波纹", "Wave")],
+        ["minimal", t("极简", "Minimal")],
+        ["dots", t("圆点", "Dots")],
+        ["brush", t("笔刷", "Brush")],
+        ["tape", t("胶带", "Tape")],
+        ["glass", t("玻璃", "Glass")],
       ],
       async (defaultStyle) => {
         await this.save(() => {
@@ -308,12 +309,12 @@ export class CrispCraftSettingTab extends PluginSettingTab {
     );
     addDropdownSetting(
       this.containerEl,
-      "强调色来源",
+      t("强调色来源", "Accent color source"),
       this.plugin.settings.divider.accentSource,
       [
         ["crisp", "Crisp"],
         ["obsidian", "Obsidian"],
-        ["custom", "自定义"],
+        ["custom", t("自定义", "Custom")],
       ],
       async (accentSource) => {
         await this.save(() => {
@@ -323,7 +324,7 @@ export class CrispCraftSettingTab extends PluginSettingTab {
       },
     );
     this.customAccentSetting = new Setting(this.containerEl)
-      .setName("自定义强调色")
+      .setName(t("自定义强调色", "Custom accent color"))
       .addColorPicker((picker) => {
         picker
           .setValue(this.plugin.settings.divider.customAccent)
@@ -336,10 +337,10 @@ export class CrispCraftSettingTab extends PluginSettingTab {
   }
 
   private displayHeading(): void {
-    addGroupHeading(this.containerEl, "标题");
+    addGroupHeading(this.containerEl, t("标题", "Headings"));
     addToggleSetting(
       this.containerEl,
-      "启用标题修饰",
+      t("启用标题修饰", "Enable heading styling"),
       this.plugin.settings.heading.enabled,
       async (enabled) => {
         await this.save(() => {
@@ -349,12 +350,12 @@ export class CrispCraftSettingTab extends PluginSettingTab {
     );
     addDropdownSetting(
       this.containerEl,
-      "标题样式",
+      t("标题样式", "Heading style"),
       this.plugin.settings.heading.style,
       [
-        ["editorial", "编辑风"],
-        ["clean", "简洁"],
-        ["marker", "标记"],
+        ["editorial", t("编辑风", "Editorial")],
+        ["clean", t("简洁", "Clean")],
+        ["marker", t("标记", "Marker")],
       ],
       async (style) => {
         await this.save(() => {
@@ -365,10 +366,10 @@ export class CrispCraftSettingTab extends PluginSettingTab {
   }
 
   private displayQuote(): void {
-    addGroupHeading(this.containerEl, "引用 / Callout");
+    addGroupHeading(this.containerEl, t("引用 / Callout", "Quotes / callouts"));
     addToggleSetting(
       this.containerEl,
-      "启用引用 / Callout",
+      t("启用引用 / Callout", "Enable quotes / callouts"),
       this.plugin.settings.quote.enabled,
       async (enabled) => {
         await this.save(() => {
@@ -378,12 +379,12 @@ export class CrispCraftSettingTab extends PluginSettingTab {
     );
     addDropdownSetting(
       this.containerEl,
-      "引用 / Callout 样式",
+      t("引用 / Callout 样式", "Quote / callout style"),
       this.plugin.settings.quote.style,
       [
-        ["glass-edge", "玻璃边"],
-        ["edge", "边线"],
-        ["minimal", "极简"],
+        ["glass-edge", t("玻璃边", "Glass edge")],
+        ["edge", t("边线", "Edge")],
+        ["minimal", t("极简", "Minimal")],
       ],
       async (style) => {
         await this.save(() => {
@@ -394,10 +395,10 @@ export class CrispCraftSettingTab extends PluginSettingTab {
   }
 
   private displayImage(): void {
-    addGroupHeading(this.containerEl, "图片");
+    addGroupHeading(this.containerEl, t("图片", "Images"));
     addToggleSetting(
       this.containerEl,
-      "启用图片修饰",
+      t("启用图片修饰", "Enable image styling"),
       this.plugin.settings.image.enabled,
       async (enabled) => {
         await this.save(() => {
@@ -407,7 +408,7 @@ export class CrispCraftSettingTab extends PluginSettingTab {
     );
     addToggleSetting(
       this.containerEl,
-      "圆角",
+      t("圆角", "Rounded corners"),
       this.plugin.settings.image.rounded,
       async (rounded) => {
         await this.save(() => {
@@ -417,12 +418,12 @@ export class CrispCraftSettingTab extends PluginSettingTab {
     );
     addDropdownSetting(
       this.containerEl,
-      "图片边框",
+      t("图片边框", "Image frame"),
       this.plugin.settings.image.frame,
       [
-        ["none", "无"],
-        ["subtle", "细腻"],
-        ["glass", "玻璃"],
+        ["none", t("无", "None")],
+        ["subtle", t("细腻", "Subtle")],
+        ["glass", t("玻璃", "Glass")],
       ],
       async (frame) => {
         await this.save(() => {
@@ -433,10 +434,10 @@ export class CrispCraftSettingTab extends PluginSettingTab {
   }
 
   private displayAttachment(): void {
-    addGroupHeading(this.containerEl, "附件");
+    addGroupHeading(this.containerEl, t("附件", "Attachments"));
     addToggleSetting(
       this.containerEl,
-      "启用附件卡片",
+      t("启用附件卡片", "Enable attachment cards"),
       this.plugin.settings.attachment.enabled,
       async (enabled) => {
         await this.save(() => {
@@ -446,11 +447,11 @@ export class CrispCraftSettingTab extends PluginSettingTab {
     );
     addDropdownSetting(
       this.containerEl,
-      "附件卡片样式",
+      t("附件卡片样式", "Attachment card style"),
       this.plugin.settings.attachment.style,
       [
-        ["compact", "紧凑"],
-        ["soft", "柔和"],
+        ["compact", t("紧凑", "Compact")],
+        ["soft", t("柔和", "Soft")],
       ],
       async (style) => {
         await this.save(() => {
@@ -461,10 +462,10 @@ export class CrispCraftSettingTab extends PluginSettingTab {
   }
 
   private displayTable(): void {
-    addGroupHeading(this.containerEl, "表格");
+    addGroupHeading(this.containerEl, t("表格", "Tables"));
     addToggleSetting(
       this.containerEl,
-      "增强表格样式",
+      t("增强表格样式", "Enhance table styling"),
       this.plugin.settings.table.enabled,
       async (enabled) => {
         await this.save(() => {

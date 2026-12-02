@@ -1,5 +1,6 @@
 import { MarkdownView, Notice, Plugin } from "obsidian";
 import { preserveUnreadableData } from "./data-safety";
+import { t } from "./i18n";
 import {
   CrispCraftSettingTab,
   DEFAULT_SETTINGS,
@@ -35,11 +36,24 @@ export default class CrispCraftPlugin extends Plugin {
     if (raw !== undefined) return;
     const result = await preserveUnreadableData(this.app.vault.adapter, `${this.manifest.dir}/data.json`);
     if (result.state === "preserved") {
-      new Notice(`Crisp Craft 的设置文件无法读取，已备份为 ${result.backupPath.split("/").pop()} 并恢复默认设置。`, 12000);
+      const backupName = result.backupPath.split("/").pop();
+      new Notice(
+        t(
+          `Crisp Craft 的设置文件无法读取，已备份为 ${backupName} 并恢复默认设置。`,
+          `Crisp Craft: settings file could not be read. Backed up as ${backupName} and restored defaults.`,
+        ),
+        12000,
+      );
     } else if (result.state === "failed") {
       this.dataWriteBlocked = true;
       console.error("Crisp Craft could not back up unreadable data.json", result.error);
-      new Notice("Crisp Craft 的设置文件无法读取，也无法备份。为保护原文件，本次运行不会保存设置。", 0);
+      new Notice(
+        t(
+          "Crisp Craft 的设置文件无法读取，也无法备份。为保护原文件，本次运行不会保存设置。",
+          "Crisp Craft: settings file could not be read or backed up. To protect the original file, settings won't be saved this session.",
+        ),
+        0,
+      );
     }
   }
   settings: CrispCraftSettings = normalizeSettings(DEFAULT_SETTINGS);
