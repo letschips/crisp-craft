@@ -24,6 +24,7 @@ import {
 export default class CrispCraftPlugin extends Plugin {
 
   private dataWriteBlocked = false;
+  private unloaded = false;
 
   // Never overwrite a data.json that could not be read and could not be backed up either.
   async saveData(data: unknown): Promise<void> {
@@ -59,8 +60,11 @@ export default class CrispCraftPlugin extends Plugin {
   settings: CrispCraftSettings = normalizeSettings(DEFAULT_SETTINGS);
 
   async onload(): Promise<void> {
+    this.unloaded = false;
     const raw = await this.loadData();
+    if (this.unloaded) return;
     await this.protectUnreadableData(raw);
+    if (this.unloaded) return;
     this.settings = normalizeSettings(raw ?? {});
 
     this.registerMarkdownPostProcessor((el, ctx) => {
@@ -99,7 +103,7 @@ export default class CrispCraftPlugin extends Plugin {
 
   async saveSettings(): Promise<void> {
     await this.saveData(this.settings);
-    this.refreshReadingViews();
+    if (!this.unloaded) this.refreshReadingViews();
   }
 
   protected refreshReadingViews(): void {
@@ -108,6 +112,7 @@ export default class CrispCraftPlugin extends Plugin {
   }
 
   onunload(): void {
+    this.unloaded = true;
     cancelPendingSections();
     for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;

@@ -71,3 +71,40 @@ describe("decoration lifecycle regressions", () => {
     root.remove();
   });
 });
+
+describe("reading view lifetime", () => {
+  it("applies root state when a detached section is adopted by a popout before the frame", async () => {
+    const frame = document.createElement("iframe");
+    document.body.appendChild(frame);
+    try {
+      const section = document.createElement("div");
+      section.innerHTML = "<hr>";
+      processRenderedSection(section, DEFAULT_SETTINGS);
+      const other = frame.contentDocument!;
+      const root = other.createElement("div");
+      root.className = "markdown-reading-view";
+      other.body.appendChild(root);
+      root.appendChild(section);
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      expect(root.classList.contains("crisp-craft-enabled")).toBe(true);
+    } finally {
+      frame.remove();
+    }
+  });
+
+  it("does not redecorate a view if saving finishes after unload", async () => {
+    const { default: Plugin } = await import("../src/main");
+    const { MarkdownView } = await import("./obsidian-mock");
+    const view = new MarkdownView();
+    view.containerEl.innerHTML = '<div class="markdown-reading-view"><hr></div>';
+    const app = { workspace: { getLeavesOfType: () => [{ view }], on: () => ({}) } };
+    const plugin = new Plugin(app as never, {} as never);
+    await plugin.onload();
+    const root = view.containerEl.firstElementChild!;
+    expect(root.classList.contains("crisp-craft-enabled")).toBe(true);
+    const save = plugin.saveSettings();
+    plugin.onunload();
+    await save;
+    expect(root.classList.contains("crisp-craft-enabled")).toBe(false);
+  });
+});

@@ -37,7 +37,8 @@ export function refreshProcessedSections(settings: CrispCraftSettings): void {
   for (const section of renderedSections) processRenderedSection(section, settings);
 }
 
-const pendingSections = new Set<HTMLElement>();
+// A section may move into a popout before its originating window runs the frame.
+const pendingSections = new Map<HTMLElement, Window>();
 let pendingSettings: CrispCraftSettings | null = null;
 const pendingFrames = new Map<Window, number>();
 
@@ -49,7 +50,7 @@ export function cancelPendingSections(): void {
     clearAttachmentDecorations(section);
   }
   renderedSections.clear();
-  for (const section of pendingSections) {
+  for (const section of pendingSections.keys()) {
     clearDividerDecorations(section);
     clearAttachmentDecorations(section);
   }
@@ -63,14 +64,17 @@ function applyRootStateWhenMounted(
   el: HTMLElement,
   settings: CrispCraftSettings,
 ): void {
-  pendingSections.add(el);
+  const host = el.ownerDocument.defaultView ?? window;
+  pendingSections.set(el, host);
   pendingSettings = settings;
-  const host = el.ownerDocument.defaultView;
-  if (!host || pendingFrames.has(host)) return;
+  if (pendingFrames.has(host)) return;
 
   pendingFrames.set(host, host.requestAnimationFrame(() => {
     pendingFrames.delete(host);
-    const sections = [...pendingSections].filter(section => section.ownerDocument.defaultView === host);
+    const sections: HTMLElement[] = [];
+    for (const [section, scheduledHost] of pendingSections) {
+      if (scheduledHost === host) sections.push(section);
+    }
     const latest = pendingSettings;
     for (const section of sections) pendingSections.delete(section);
     if (!pendingSections.size) pendingSettings = null;
