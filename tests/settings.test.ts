@@ -313,6 +313,12 @@ describe("settings tab", () => {
     ]);
   });
 
+  it("lists the accent colour under Global because every component uses it", () => {
+    const text = renderTab(createPlugin()).containerEl.textContent ?? "";
+    expect(text.indexOf("强调色来源")).toBeGreaterThan(text.indexOf("全局"));
+    expect(text.indexOf("自定义强调色")).toBeLessThan(text.indexOf("启用分隔线"));
+  });
+
   it("renders the exact V1 defaults and dropdown options", () => {
     renderTab(createPlugin());
 
@@ -496,7 +502,7 @@ describe("settings command", () => {
     expect(commands).toHaveLength(1);
     expect(commands[0]).toMatchObject({
       id: "toggle-reading-view-enhancement",
-      name: "Toggle Reading View enhancement",
+      name: "开启 / 关闭阅读视图增强",
     });
 
     await commands[0].callback?.();

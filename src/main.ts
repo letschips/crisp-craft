@@ -82,7 +82,7 @@ export default class CrispCraftPlugin extends Plugin {
     this.addSettingTab(new CrispCraftSettingTab(this.app, this));
     this.addCommand({
       id: "toggle-reading-view-enhancement",
-      name: "Toggle Reading View enhancement",
+      name: t("开启 / 关闭阅读视图增强", "Toggle Reading View enhancement"),
       callback: async () => {
         this.settings.enabled = !this.settings.enabled;
         await this.saveSettings();

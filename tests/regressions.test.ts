@@ -17,6 +17,16 @@ describe("decoration lifecycle regressions", () => {
     expect(callout.getAttribute("aria-orientation")).toBe("vertical");
   });
 
+  it("keeps a divider callout whose title the author wrote", () => {
+    const root = document.createElement("div");
+    const callout = (title: string) => `<div class="callout" data-callout="divider" data-callout-metadata="wave"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">${title}</div></div></div>`;
+    root.innerHTML = callout("第二章") + callout("Divider");
+    decorateDividers(root, DEFAULT_SETTINGS);
+    expect(root.children[0].classList.contains("cc-divider-callout")).toBe(false);
+    expect(root.children[0].hasAttribute("role")).toBe(false);
+    expect(root.children[1].classList.contains("cc-divider-callout")).toBe(true);
+  });
+
   it("cleans a divider even after its callout type changes", () => {
     const root = document.createElement("div");
     root.innerHTML = '<div class="callout" data-callout="divider"><div class="callout-title">Divider</div></div>';

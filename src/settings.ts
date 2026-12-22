@@ -275,6 +275,33 @@ export class CrispCraftSettingTab extends PluginSettingTab {
         });
       },
     );
+    addDropdownSetting(
+      this.containerEl,
+      t("强调色来源", "Accent color source"),
+      this.plugin.settings.divider.accentSource,
+      [
+        ["crisp", "Crisp"],
+        ["obsidian", "Obsidian"],
+        ["custom", t("自定义", "Custom")],
+      ],
+      async (accentSource) => {
+        await this.save(() => {
+          this.plugin.settings.divider.accentSource = accentSource;
+        });
+        this.updateCustomAccentVisibility();
+      },
+    );
+    this.customAccentSetting = new Setting(this.containerEl)
+      .setName(t("自定义强调色", "Custom accent color"))
+      .addColorPicker((picker) => {
+        picker
+          .setValue(this.plugin.settings.divider.customAccent)
+          .onChange(async (customAccent) => {
+            await this.save(() => {
+              this.plugin.settings.divider.customAccent = customAccent;
+            });
+          });
+      });
   }
 
   private displayDivider(): void {
@@ -307,33 +334,6 @@ export class CrispCraftSettingTab extends PluginSettingTab {
         });
       },
     );
-    addDropdownSetting(
-      this.containerEl,
-      t("强调色来源", "Accent color source"),
-      this.plugin.settings.divider.accentSource,
-      [
-        ["crisp", "Crisp"],
-        ["obsidian", "Obsidian"],
-        ["custom", t("自定义", "Custom")],
-      ],
-      async (accentSource) => {
-        await this.save(() => {
-          this.plugin.settings.divider.accentSource = accentSource;
-        });
-        this.updateCustomAccentVisibility();
-      },
-    );
-    this.customAccentSetting = new Setting(this.containerEl)
-      .setName(t("自定义强调色", "Custom accent color"))
-      .addColorPicker((picker) => {
-        picker
-          .setValue(this.plugin.settings.divider.customAccent)
-          .onChange(async (customAccent) => {
-            await this.save(() => {
-              this.plugin.settings.divider.customAccent = customAccent;
-            });
-          });
-      });
   }
 
   private displayHeading(): void {

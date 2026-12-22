@@ -7,6 +7,9 @@
     --cs-accent-primary,
     var(--interactive-accent, var(--color-accent, #6b84bf))
   );
+  /* Lines, icons and badge text use the ink: the accent itself in light
+     themes, lifted toward the text colour in dark ones (see below). */
+  --cc-accent-ink: var(--cc-accent);
   --cc-accent-soft-strength: 34%;
   --cc-accent-faint-strength: 17%;
   --cc-surface-strength: 6%;
@@ -20,12 +23,12 @@
   --cc-divider-muted-strength: 28%;
   --cc-accent-soft: color-mix(
     in srgb,
-    var(--cc-accent) var(--cc-accent-soft-strength),
+    var(--cc-accent-ink) var(--cc-accent-soft-strength),
     transparent
   );
   --cc-accent-faint: color-mix(
     in srgb,
-    var(--cc-accent) var(--cc-accent-faint-strength),
+    var(--cc-accent-ink) var(--cc-accent-faint-strength),
     transparent
   );
   --cc-text: var(--text-normal, #1f2328);
@@ -33,17 +36,17 @@
   --cc-border: var(--background-modifier-border, rgb(127 127 127 / 22%));
   --cc-border-subtle: color-mix(
     in srgb,
-    var(--cc-accent) var(--cc-border-subtle-strength),
+    var(--cc-accent-ink) var(--cc-border-subtle-strength),
     transparent
   );
   --cc-border-accent: color-mix(
     in srgb,
-    var(--cc-accent) var(--cc-border-accent-strength),
+    var(--cc-accent-ink) var(--cc-border-accent-strength),
     transparent
   );
   --cc-border-strong: color-mix(
     in srgb,
-    var(--cc-accent) var(--cc-border-strong-strength),
+    var(--cc-accent-ink) var(--cc-border-strong-strength),
     transparent
   );
   --cc-surface: color-mix(
@@ -88,6 +91,7 @@
 }
 
 .theme-dark .markdown-reading-view.crisp-craft-enabled {
+  --cc-accent-ink: color-mix(in srgb, var(--cc-accent) 58%, var(--cc-text));
   --cc-divider-ink: color-mix(in srgb, var(--cc-accent) 58%, var(--cc-text));
 }
 
@@ -327,7 +331,6 @@
   position: relative;
   box-sizing: border-box;
   display: inline-flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: calc(var(--cc-unit) * 0.42);
   max-width: 100%;
@@ -354,13 +357,13 @@
   flex: 0 0 auto;
   width: calc(var(--cc-unit) * 0.7);
   height: calc(var(--cc-unit) * 0.88);
-  border: 1.5px solid color-mix(in srgb, var(--cc-accent) 72%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--cc-accent-ink) 72%, transparent);
   border-radius: 2px;
   background:
     linear-gradient(
         135deg,
         transparent 0 46%,
-        color-mix(in srgb, var(--cc-accent) 34%, transparent) 47% 54%,
+        color-mix(in srgb, var(--cc-accent-ink) 34%, transparent) 47% 54%,
         transparent 55%
       )
       top right / calc(var(--cc-unit) * 0.34) calc(var(--cc-unit) * 0.34) no-repeat,
@@ -379,7 +382,7 @@
   padding: calc(var(--cc-unit) * 0.08) calc(var(--cc-unit) * 0.26);
   border-radius: var(--cc-radius-sm);
   background-color: var(--cc-surface-strong);
-  color: color-mix(in srgb, var(--cc-accent) 76%, var(--cc-text));
+  color: color-mix(in srgb, var(--cc-accent-ink) 76%, var(--cc-text));
   font-size: calc(var(--cc-unit) * 0.62);
   font-weight: 700;
   letter-spacing: 0;
@@ -420,6 +423,27 @@
     var(--cc-shadow-attachment-soft);
   backdrop-filter: blur(var(--cc-blur));
   -webkit-backdrop-filter: blur(var(--cc-blur));
+}
+
+@media (hover: hover) {
+  .markdown-reading-view.crisp-craft-enabled
+    :is(a.cc-attachment, span.cc-attachment):hover {
+    border-color: var(--cc-border-strong);
+    background-color: var(--cc-surface-strong);
+  }
+}
+
+.markdown-reading-view.crisp-craft-enabled
+  :is(a.cc-attachment, span.cc-attachment):focus-visible {
+  outline: 2px solid var(--cc-border-strong);
+  outline-offset: 1px;
+}
+
+/* Table columns shrink to their narrowest content; keep room for a short name. */
+.markdown-reading-view.crisp-craft-enabled
+  :is(th, td)
+  :is(a.cc-attachment, span.cc-attachment) {
+  min-width: 7.5em;
 }
 
 /* Headings: spacing and weight stay typographic; only H2/H3 receive markers. */
@@ -464,7 +488,7 @@
   height: 0.14em;
   margin-inline-end: 0.48em;
   border-radius: 999px;
-  background-color: var(--cc-accent);
+  background-color: var(--cc-accent-ink);
   vertical-align: 0.18em;
 }
 
@@ -554,7 +578,7 @@
   height: 0.17em;
   margin-inline-end: 0.52em;
   border-radius: 999px;
-  background-color: var(--cc-accent);
+  background-color: var(--cc-accent-ink);
   box-shadow: 0 0 0 1px var(--cc-accent-faint);
   vertical-align: 0.17em;
 }
@@ -771,6 +795,59 @@
   border-radius: var(--cc-radius-md);
 }
 
+/* External images (![](https://…)) are bare nodes without an embed wrapper, so
+   the frame sits on the image itself. content-box keeps |300 widths exact.
+   Linked images (badges) and images carrying their own class are left alone. */
+.markdown-reading-view.crisp-craft-enabled[data-cc-image-frame]
+  .markdown-preview-section
+  p
+  > img:not([class]) {
+  margin-block: calc(var(--cc-unit) * 0.28);
+  vertical-align: middle;
+}
+
+.markdown-reading-view.crisp-craft-enabled[data-cc-image-frame="subtle"]
+  .markdown-preview-section
+  p
+  > img:not([class]) {
+  box-sizing: content-box;
+  max-width: calc(100% - 8px);
+  margin-block: calc(var(--cc-unit) * 0.42);
+  padding: 3px;
+  border: 1px solid var(--cc-border-subtle);
+  border-radius: var(--cc-radius-md);
+  background-color: var(--cc-surface);
+  box-shadow: var(--cc-shadow-image-subtle);
+}
+
+.markdown-reading-view.crisp-craft-enabled[data-cc-image-frame="glass"]
+  .markdown-preview-section
+  p
+  > img:not([class]) {
+  box-sizing: content-box;
+  max-width: calc(100% - 8px);
+  margin-block: calc(var(--cc-unit) * 0.46);
+  padding: 3px;
+  border: 1px solid var(--cc-border-accent);
+  border-radius: var(--cc-radius-lg);
+  background-color: var(--cc-surface);
+  box-shadow: var(--cc-shadow-image-glass);
+}
+
+/* Without a frame the corner toggle applies to the picture itself. */
+.markdown-reading-view.crisp-craft-enabled[data-cc-image-frame="none"][data-cc-image-rounded="true"]
+  .markdown-preview-section
+  :is(
+    :is(.image-embed, .media-embed) > img,
+    p > img:not([class])
+  ) {
+  border-radius: var(--cc-radius-md);
+}
+
+.markdown-reading-view.crisp-craft-enabled[data-cc-image-rounded="false"]
+  .markdown-preview-section
+  p
+  > img:not([class]),
 .markdown-reading-view.crisp-craft-enabled[data-cc-image-rounded="false"]
   .markdown-preview-section
   :is(.image-embed, .media-embed):has(> img),
@@ -799,6 +876,31 @@
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   -webkit-overflow-scrolling: touch;
+}
+
+/* Nested tables have no section wrapper and scroll as blocks. A theme's
+   full-width rule would stretch the frame but not the rows in it. */
+.markdown-reading-view.crisp-craft-enabled[data-cc-table="true"]
+  .markdown-preview-section
+  table:not(.el-table > table) {
+  width: fit-content !important;
+}
+
+/* A table that is its own section scrolls in Obsidian's section wrapper and
+   stays a real table, so rows fill whatever width the theme gives it. */
+.markdown-reading-view.crisp-craft-enabled[data-cc-table="true"]
+  .markdown-preview-section
+  > .el-table {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.markdown-reading-view.crisp-craft-enabled[data-cc-table="true"]
+  .markdown-preview-section
+  > .el-table
+  > table {
+  display: table;
+  overflow: hidden;
 }
 
 .markdown-reading-view.crisp-craft-enabled[data-cc-table="true"]

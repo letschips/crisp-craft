@@ -236,6 +236,21 @@ describe("Reading View CSS scope", () => {
     }
   });
 
+  it("frames external images but not badges, icons or images inside embeds", () => {
+    const frame = blocks.filter((block) => block.declarations.includes("box-sizing: content-box"));
+    expect(frame).toHaveLength(2);
+    const root = document.createElement("div");
+    root.className = "markdown-reading-view crisp-craft-enabled";
+    root.dataset.ccImageFrame = "subtle";
+    root.innerHTML = `<div class="markdown-preview-section"><div>
+      <p><img id="external"></p><p><a><img id="badge"></a></p>
+      <p><img id="icon" class="link-favicon"></p><p><span class="image-embed"><img id="embed"></span></p>
+    </div></div>`;
+    const framed = [...root.querySelectorAll("img")].filter((img) =>
+      frame.some((block) => img.matches(block.selector)));
+    expect(framed.map((img) => img.id)).toEqual(["external"]);
+  });
+
   it("limits the compositor guard to active Craft glass surfaces across all window modes", () => {
     const guardBlocks = blocks.filter(
       (block) =>

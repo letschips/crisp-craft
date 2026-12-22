@@ -3,7 +3,7 @@
 // characters and phrases used in the source; rerun `npm run hant` after changing any Chinese text (a test checks the fingerprint).
 // Two stages, longest match first, mirroring OpenCC: `s` is Simplified → Traditional, `t` is Taiwan phrasing.
 
-const HANT_TABLE: { fp: string; s: string; t: string } = /* crisp-hant:begin */{"fp":"3b70be3f1c4e1de1","s":"为 爲|义 義|会 會|修饰 修飾|全局 全域|凑 湊|启 啓|图 圖|圆 圓|备 備|复 復|带 帶|并 並|强 強|恢复 恢復|护 護|无 無|来 來|极 極|标 標|样 樣|洁 潔|浓 濃|浓郁 濃郁|濃郁 濃郁|点 點|笔 筆|简 簡|紧 緊|纹 紋|线 線|细 細|编 編|胶 膠|腻 膩|自定义 自訂|表格 表格|视 視|觉 覺|认 認|让 讓|记 記|设 設|设置文件 設定檔|读 讀|调 調|轻 輕|辑 輯|边 邊|运 運|郁 鬱|题 題|风 風|饰 飾","t":"保存 儲存|全域 全域|啓 啟|文件 檔案|爲 為|自訂 自訂|設定檔 設定檔|設置 設定|運行 執行|默認 預設"}/* crisp-hant:end */;
+const HANT_TABLE: { fp: string; s: string; t: string } = /* crisp-hant:begin */{"fp":"ef1bcf6e8ced6428","s":"为 爲|义 義|会 會|修饰 修飾|全局 全域|关 關|凑 湊|启 啓|图 圖|圆 圓|备 備|复 復|带 帶|并 並|开 開|强 強|恢复 恢復|护 護|无 無|来 來|极 極|标 標|样 樣|洁 潔|浓 濃|浓郁 濃郁|濃郁 濃郁|点 點|笔 筆|简 簡|紧 緊|纹 紋|线 線|细 細|编 編|胶 膠|腻 膩|自定义 自訂|表格 表格|视 視|觉 覺|认 認|让 讓|记 記|设 設|设置文件 設定檔|读 讀|调 調|轻 輕|辑 輯|边 邊|运 運|郁 鬱|闭 閉|阅 閱|题 題|风 風|饰 飾","t":"保存 儲存|全域 全域|啓 啟|文件 檔案|爲 為|自訂 自訂|視圖 檢視|設定檔 設定檔|設置 設定|運行 執行|默認 預設"}/* crisp-hant:end */;
 
 type Stage = { map: Map<string, string>; max: number };
 let stages: Stage[] | null = null;

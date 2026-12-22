@@ -40,6 +40,11 @@ function hasMeaningfulContent(callout: HTMLElement): boolean {
     return true;
   }
 
+  // Obsidian titles an untitled callout "Divider"; any other title is the author's text.
+  const title = callout.querySelector(":scope > .callout-title");
+  const titleText = (title?.querySelector(".callout-title-inner") ?? title)?.textContent?.trim();
+  if (titleText && titleText.toLowerCase() !== "divider") return true;
+
   for (const child of callout.childNodes) {
     if (
       child.nodeType === 1 &&

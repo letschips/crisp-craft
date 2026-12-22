@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 未发布
+
+### Fixed
+- 自己写了标题的分割线 callout（如 `> [!divider|wave] 第二章`）不再把标题文字藏掉，按普通 callout 显示。
+- 主题设为表格撑满行宽时，窄表格的内容跟着外框一起铺开，不再空出半截。
+- 深色主题下引用边线、附件图标和类型标签、标题标记更清楚。
+- 附件名较长时，图标和类型标签不再单独掉到一行。
+- 图片边框设为「无」时，「圆角」开关生效。
+
+### Changed
+- 外链图片也套用图片边框和圆角；带链接的徽章和小图标不变。
+- 附件卡片增加悬停和键盘聚焦反馈。
+- 「强调色来源」移到「全局」，它本来就作用于所有组件；命令名跟随界面语言。
+
 ## [0.3.1] - 2026-12-14
 
 ### Fixed

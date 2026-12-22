@@ -69,6 +69,8 @@ For explicit style selection per section, use Obsidian callout metadata:
 - `tape`: A short, slightly tilted strip of translucent tape with torn ends.
 - `glass`: A small translucent capsule resting on a fading hairline.
 
+A callout with your own title or content (`> [!divider|wave] Chapter two`) stays a normal callout, so no text is hidden.
+
 *Divider callouts automatically expose `role="separator"` and `aria-orientation="horizontal"` for screen readers.*
 
 ### 2. Headings
@@ -82,7 +84,7 @@ For explicit style selection per section, use Obsidian callout metadata:
 ### 3. Quotes & Callouts
 
 - **Glass Edge** (Default): Translucent surface with a fine accent edge for blockquotes. Callouts keep the theme's type colours (note, warning, danger…) and only gain Craft's rounded shape and inner highlight.
-  Backdrop blur is disabled for Craft glass components in Obsidian's translucent window mode to avoid scroll artifacts; other environments use it when supported.
+  Craft glass components use no backdrop blur, which leaves artifacts while scrolling.
 - **Edge**: Transparent background with an accent edge rule and typographic polish.
 - **Minimal**: Typography and line spacing refinement only.
 
@@ -93,6 +95,8 @@ For explicit style selection per section, use Obsidian callout metadata:
 - **Subtle** (Default): Gentle corner radius, hair-thin border highlight, and soft shadow.
 - **Glass**: Low-alpha glass edge and translucent perimeter.
 - **None**: Native frame with refined margins.
+
+External images (`![](https://…)`) get the same frame; linked badges and icons are left alone.
 
 *Explicit image dimensions (`|300x200`) and embed behaviors are fully preserved.*
 
@@ -126,7 +130,7 @@ Crisp Ecosystem Token (--cs-accent-primary)
 
 - Adapts automatically to Light and Dark modes.
 - Visual Intensity can be toggled between `Subtle`, `Balanced` (default), and `Rich`.
-- Custom accent colors can be configured independently for divider styling.
+- A custom accent color can be set for all Craft components.
 
 ---
 
@@ -134,8 +138,8 @@ Crisp Ecosystem Token (--cs-accent-primary)
 
 Open **Settings → Crisp Craft**. The panel is localised in Chinese; the labels it renders are given in parentheses below.
 
-- **Global** (全局): Toggle plugin enablement, adjust visual intensity (`轻柔` / `均衡` / `浓郁`).
-- **Divider** (分隔线): Enable/disable, choose default style (`波纹` / `极简` / `圆点` / `笔刷` / `胶带` / `玻璃`), select accent source (`Crisp` / `Obsidian` / `自定义`), and pick custom accent colors.
+- **Global** (全局): Toggle plugin enablement, adjust visual intensity (`轻柔` / `均衡` / `浓郁`), select the accent source used by every component (`Crisp` / `Obsidian` / `自定义`), and pick a custom accent color.
+- **Divider** (分隔线): Enable/disable, choose default style (`波纹` / `极简` / `圆点` / `笔刷` / `胶带` / `玻璃`).
 - **Heading** (标题): Enable/disable, select style (`编辑风` / `简洁` / `标记`).
 - **Quote / Callout** (引用 / Callout): Enable/disable, select style (`玻璃边` / `边线` / `极简`).
 - **Image** (图片): Enable/disable, toggle rounded corners, select frame style (`无` / `细腻` / `玻璃`).
@@ -148,7 +152,7 @@ Open **Settings → Crisp Craft**. The panel is localised in Chinese; the labels
 
 ## ⌨️ Command Palette
 
-- `Crisp Craft: Toggle Reading View enhancement`: Quickly toggle the entire plugin on or off.
+- `Crisp Craft: Toggle Reading View enhancement` (开启 / 关闭阅读视图增强): Quickly toggle the entire plugin on or off.
 
 ---
 
