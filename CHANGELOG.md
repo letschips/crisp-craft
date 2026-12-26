@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.2] - 2026-12-26
+
+### Changed
+- 设置项可以在 Obsidian 的设置搜索里找到，设置页改用 Obsidian 原生分组样式（1.13 及以上）。
+- 样式表不再使用 `!important` 和 `:has()`，阅读视图的外观不变。
+
 ## [0.4.1] - 2026-12-26
 
 ### Changed

@@ -1,6 +1,6 @@
 {
   "name": "crisp-craft",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Style dividers, headings, quotes, callouts, images, attachments, and tables in Reading view.",
   "main": "main.js",
   "type": "module",

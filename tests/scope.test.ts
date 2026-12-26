@@ -109,6 +109,10 @@ describe("Reading View CSS scope", () => {
     splitSelectorList(block.selector),
   );
 
+  it("avoids !important and :has(), which the directory review flags", () => {
+    expect(stripCssComments(css)).not.toMatch(/!important|:has\(/);
+  });
+
   it("does not target editor/source selectors", () => {
     expect(css).not.toContain(".cm-");
     expect(css).not.toContain(".markdown-source-view");
@@ -130,8 +134,8 @@ describe("Reading View CSS scope", () => {
 
   it("scopes every selector block except the settings tab header", () => {
     expect(unscopedSelectors(css)).toEqual([
-      "h2.crisp-craft-settings-title",
-      "p.crisp-craft-settings-slogan",
+      ".crisp-craft-settings-header .setting-item-name",
+      ".crisp-craft-settings-header .setting-item-description",
     ]);
   });
 
@@ -257,8 +261,8 @@ describe("Reading View CSS scope", () => {
   it("limits the compositor guard to active Craft glass surfaces across all window modes", () => {
     const guardBlocks = blocks.filter(
       (block) =>
-        block.declarations.includes("backdrop-filter: none !important") &&
-        block.declarations.includes("-webkit-backdrop-filter: none !important"),
+        block.declarations.includes("backdrop-filter: none") &&
+        block.declarations.includes("-webkit-backdrop-filter: none"),
     );
     const guardSelectors = guardBlocks.flatMap((block) =>
       splitSelectorList(block.selector),

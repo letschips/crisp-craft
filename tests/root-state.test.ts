@@ -435,10 +435,10 @@ describe("Reading View CSS tokens", () => {
       `${CRISP_ROOT}[data-cc-attachment-style="soft"] :is(a.cc-attachment, span.cc-attachment)`,
     );
     const subtleImage = ruleBlock(
-      `${CRISP_ROOT}[data-cc-image-frame="subtle"] .markdown-preview-section :is(.image-embed, .media-embed):has(> img)`,
+      `${CRISP_ROOT}[data-cc-image-frame="subtle"] .markdown-preview-section .image-embed`,
     );
     const glassImage = ruleBlock(
-      `${CRISP_ROOT}[data-cc-image-frame="glass"] .markdown-preview-section :is(.image-embed, .media-embed):has(> img)`,
+      `${CRISP_ROOT}[data-cc-image-frame="glass"] .markdown-preview-section .image-embed`,
     );
 
     expect(root).toContain(

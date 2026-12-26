@@ -309,14 +309,14 @@ describe("divider CSS", () => {
     expect(css).toContain("backdrop-filter: blur");
   });
 
-  it("hardens native hr properties against theme !important rules", () => {
-    expect(css).toContain("height: var(--cc-divider-height) !important");
-    expect(css).toContain("margin: var(--cc-divider-gap) 0 !important");
+  it("hardens native hr properties against theme rules with ID-level specificity", () => {
+    expect(css).toContain("height: var(--cc-divider-height)");
+    expect(css).toContain("margin: var(--cc-divider-gap) 0");
     expect(css).toContain(
-      "background-image: var(--cc-divider-background-image) !important",
+      "background-image: var(--cc-divider-background-image)",
     );
     expect(css).toContain(
-      "background-repeat: var(--cc-divider-background-repeat) !important",
+      "background-repeat: var(--cc-divider-background-repeat)",
     );
   });
 });

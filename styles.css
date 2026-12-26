@@ -176,62 +176,57 @@
   display: block;
   width: 100%;
   min-width: 0;
-  height: var(--cc-divider-height) !important;
-  margin: var(--cc-divider-gap) 0 !important;
-  padding: 0 !important;
-  border: var(--cc-divider-border) !important;
-  border-radius: var(--cc-divider-border-radius) !important;
-  background-color: var(--cc-divider-background-color) !important;
-  background-image: var(--cc-divider-background-image) !important;
-  background-position: var(--cc-divider-background-position) !important;
-  background-repeat: var(--cc-divider-background-repeat) !important;
-  background-size: var(--cc-divider-background-size) !important;
-  background-attachment: var(--cc-divider-background-attachment) !important;
-  background-origin: var(--cc-divider-background-origin) !important;
-  background-clip: var(--cc-divider-background-clip) !important;
-  box-shadow: var(--cc-divider-box-shadow) !important;
-  -webkit-mask-image: var(--cc-divider-mask-image) !important;
-  mask-image: var(--cc-divider-mask-image) !important;
-  -webkit-mask-position: var(--cc-divider-mask-position) !important;
-  mask-position: var(--cc-divider-mask-position) !important;
-  -webkit-mask-repeat: var(--cc-divider-mask-repeat) !important;
-  mask-repeat: var(--cc-divider-mask-repeat) !important;
-  -webkit-mask-size: var(--cc-divider-mask-size) !important;
-  mask-size: var(--cc-divider-mask-size) !important;
   opacity: var(--cc-divider-opacity);
-  overflow: hidden !important;
 }
 
-.markdown-reading-view.crisp-craft-enabled
+/* :not(#cc-priority) matches everything and lends ID-level specificity, so theme
+   rules for hr, callouts and table cells do not reshape Craft components. */
+.markdown-reading-view.crisp-craft-enabled:not(#cc-priority) :is(
+  hr.cc-divider,
+  .callout.cc-divider-callout
+) {
+  height: var(--cc-divider-height);
+  margin: var(--cc-divider-gap) 0;
+  padding: 0;
+  border: var(--cc-divider-border);
+  border-radius: var(--cc-divider-border-radius);
+  background-color: var(--cc-divider-background-color);
+  background-image: var(--cc-divider-background-image);
+  background-position: var(--cc-divider-background-position);
+  background-repeat: var(--cc-divider-background-repeat);
+  background-size: var(--cc-divider-background-size);
+  background-attachment: var(--cc-divider-background-attachment);
+  background-origin: var(--cc-divider-background-origin);
+  background-clip: var(--cc-divider-background-clip);
+  box-shadow: var(--cc-divider-box-shadow);
+  -webkit-mask-image: var(--cc-divider-mask-image);
+  mask-image: var(--cc-divider-mask-image);
+  -webkit-mask-position: var(--cc-divider-mask-position);
+  mask-position: var(--cc-divider-mask-position);
+  -webkit-mask-repeat: var(--cc-divider-mask-repeat);
+  mask-repeat: var(--cc-divider-mask-repeat);
+  -webkit-mask-size: var(--cc-divider-mask-size);
+  mask-size: var(--cc-divider-mask-size);
+  overflow: hidden;
+}
+
+.markdown-reading-view.crisp-craft-enabled:not(#cc-priority)
   .callout.cc-divider-callout::before,
-.markdown-reading-view.crisp-craft-enabled
+.markdown-reading-view.crisp-craft-enabled:not(#cc-priority)
   .callout.cc-divider-callout::after,
-.markdown-reading-view.crisp-craft-enabled
+.markdown-reading-view.crisp-craft-enabled:not(#cc-priority)
   .callout.cc-divider-callout
   > .callout-title,
-.markdown-reading-view.crisp-craft-enabled
+.markdown-reading-view.crisp-craft-enabled:not(#cc-priority)
   .callout.cc-divider-callout
   > .callout-content,
-.markdown-reading-view.crisp-craft-enabled
+.markdown-reading-view.crisp-craft-enabled:not(#cc-priority)
   .callout.cc-divider-callout
   .callout-icon,
-.markdown-reading-view.crisp-craft-enabled
+.markdown-reading-view.crisp-craft-enabled:not(#cc-priority)
   .callout.cc-divider-callout
   .callout-fold {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  width: 0 !important;
-  height: 0 !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  max-width: 0 !important;
-  max-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  pointer-events: none !important;
-  overflow: hidden !important;
+  display: none;
 }
 
 /* Ornaments are drawn once and centered rather than tiled across the line,
@@ -715,7 +710,7 @@
 /* Images: frame the native image embed without replacing dimensions or nodes. */
 .markdown-reading-view.crisp-craft-enabled[data-cc-image-frame]
   .markdown-preview-section
-  :is(.image-embed, .media-embed):has(> img) {
+  .image-embed {
   box-sizing: border-box;
   display: inline-block;
   max-width: 100%;
@@ -724,14 +719,14 @@
 
 .markdown-reading-view.crisp-craft-enabled[data-cc-image-frame]
   .markdown-preview-section
-  :is(.image-embed, .media-embed):has(> img)
+  .image-embed
   > img {
   display: block;
 }
 
 .markdown-reading-view.crisp-craft-enabled[data-cc-image-frame="none"]
   .markdown-preview-section
-  :is(.image-embed, .media-embed):has(> img) {
+  .image-embed {
   margin-block: calc(var(--cc-unit) * 0.28);
   padding: 0;
   border: 0;
@@ -744,7 +739,7 @@
 
 .markdown-reading-view.crisp-craft-enabled[data-cc-image-frame="none"]
   .markdown-preview-section
-  :is(.image-embed, .media-embed):has(> img)
+  .image-embed
   > img {
   border: 0;
   border-radius: 0;
@@ -753,7 +748,7 @@
 
 .markdown-reading-view.crisp-craft-enabled[data-cc-image-frame="subtle"]
   .markdown-preview-section
-  :is(.image-embed, .media-embed):has(> img) {
+  .image-embed {
   margin-block: calc(var(--cc-unit) * 0.42);
   padding: 3px;
   border: 1px solid var(--cc-border-subtle);
@@ -767,14 +762,14 @@
 
 .markdown-reading-view.crisp-craft-enabled[data-cc-image-frame="subtle"]
   .markdown-preview-section
-  :is(.image-embed, .media-embed):has(> img)
+  .image-embed
   > img {
   border-radius: calc(var(--cc-radius-md) - 2px);
 }
 
 .markdown-reading-view.crisp-craft-enabled[data-cc-image-frame="glass"]
   .markdown-preview-section
-  :is(.image-embed, .media-embed):has(> img) {
+  .image-embed {
   margin-block: calc(var(--cc-unit) * 0.46);
   padding: 3px;
   border: 1px solid var(--cc-border-accent);
@@ -790,7 +785,7 @@
 
 .markdown-reading-view.crisp-craft-enabled[data-cc-image-frame="glass"]
   .markdown-preview-section
-  :is(.image-embed, .media-embed):has(> img)
+  .image-embed
   > img {
   border-radius: var(--cc-radius-md);
 }
@@ -838,7 +833,7 @@
 .markdown-reading-view.crisp-craft-enabled[data-cc-image-frame="none"][data-cc-image-rounded="true"]
   .markdown-preview-section
   :is(
-    :is(.image-embed, .media-embed) > img,
+    .image-embed > img,
     p > img:not([class])
   ) {
   border-radius: var(--cc-radius-md);
@@ -850,10 +845,10 @@
   > img:not([class]),
 .markdown-reading-view.crisp-craft-enabled[data-cc-image-rounded="false"]
   .markdown-preview-section
-  :is(.image-embed, .media-embed):has(> img),
+  .image-embed,
 .markdown-reading-view.crisp-craft-enabled[data-cc-image-rounded="false"]
   .markdown-preview-section
-  :is(.image-embed, .media-embed):has(> img)
+  .image-embed
   > img {
   border-radius: 0;
 }
@@ -880,10 +875,13 @@
 
 /* Nested tables have no section wrapper and scroll as blocks. A theme's
    full-width rule would stretch the frame but not the rows in it. */
-.markdown-reading-view.crisp-craft-enabled[data-cc-table="true"]
+.markdown-reading-view.crisp-craft-enabled:not(#cc-priority)[data-cc-table="true"]
   .markdown-preview-section
   table:not(.el-table > table) {
-  width: fit-content !important;
+  /* Shrinks to the rows yet never exceeds the container, and holds even when a
+     theme forces width: 100%. fit-content would overflow with wide rows. */
+  width: 100%;
+  max-width: max-content;
 }
 
 /* A table that is its own section scrolls in Obsidian's section wrapper and
@@ -917,12 +915,18 @@
   /* Keep inline padding close to native so short CJK cells in wide tables
      are not squeezed to one glyph per line. */
   padding: calc(var(--cc-unit) * 0.55) calc(var(--cc-unit) * 0.6);
-  /* The outer table owns its corners, including theme-rounded edge cells. */
-  border-radius: 0 !important;
   border-bottom: 1px solid
     color-mix(in srgb, var(--cc-muted) 16%, transparent);
   line-height: 1.48;
   vertical-align: top;
+}
+
+/* The outer table owns its corners, including theme-rounded edge cells. */
+.markdown-reading-view.crisp-craft-enabled:not(#cc-priority)[data-cc-table="true"]
+  .markdown-preview-section
+  table
+  :is(th, td) {
+  border-radius: 0;
 }
 
 .markdown-reading-view.crisp-craft-enabled[data-cc-table="true"]
@@ -954,36 +958,32 @@
 
 /* In Obsidian's reading view, Electron tears nested blur inside
    scrolled Reading View content (sampling desynchronization). Disable blur across Craft glass surfaces. */
-.markdown-reading-view.crisp-craft-enabled[data-cc-divider-default="glass"]
+.markdown-reading-view.crisp-craft-enabled:not(#cc-priority)[data-cc-divider-default="glass"]
   hr.cc-divider,
-.markdown-reading-view.crisp-craft-enabled
+.markdown-reading-view.crisp-craft-enabled:not(#cc-priority)
   .callout.cc-divider-callout.cc-divider-glass,
-.markdown-reading-view.crisp-craft-enabled[data-cc-attachment-style="soft"]
+.markdown-reading-view.crisp-craft-enabled:not(#cc-priority)[data-cc-attachment-style="soft"]
   :is(a.cc-attachment, span.cc-attachment),
-.markdown-reading-view.crisp-craft-enabled[data-cc-quote-style="glass-edge"]
+.markdown-reading-view.crisp-craft-enabled:not(#cc-priority)[data-cc-quote-style="glass-edge"]
   .markdown-preview-section
   :is(
     blockquote,
     .callout:not([data-callout="divider"]):not(.cc-divider-callout)
   ),
-.markdown-reading-view.crisp-craft-enabled[data-cc-image-frame="glass"]
+.markdown-reading-view.crisp-craft-enabled:not(#cc-priority)[data-cc-image-frame="glass"]
   .markdown-preview-section
-  :is(.image-embed, .media-embed):has(> img) {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  .image-embed {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* Settings tab header: the only rules outside the Reading View. */
-h2.crisp-craft-settings-title {
-  margin: 0;
-  padding: 0;
+.crisp-craft-settings-header .setting-item-name {
   font-size: 1.35rem;
   font-weight: 650;
 }
 
-p.crisp-craft-settings-slogan {
-  margin: 6px 0 1.25rem;
-  color: var(--text-muted);
+.crisp-craft-settings-header .setting-item-description {
   font-size: 0.88rem;
   line-height: 1.45;
 }

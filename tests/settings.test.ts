@@ -298,11 +298,10 @@ describe("settings tab", () => {
     const tab = renderTab(createPlugin());
 
     expect(
-      [...tab.containerEl.querySelectorAll("h2")].map(
+      [...tab.containerEl.querySelectorAll(".setting-item-heading")].map(
         (heading) => heading.textContent,
       ),
     ).toEqual([
-      "Crisp Craft",
       "全局",
       "分隔线",
       "标题",
@@ -443,6 +442,31 @@ describe("settings tab", () => {
 
     expect(customAccent.settingEl.hidden).toBe(true);
     expect(customAccent.disabled).toBe(true);
+  });
+
+  it("declares the same settings for Obsidian 1.13+ and reads and saves nested keys", async () => {
+    const plugin = createPlugin();
+    const tab = renderTab(plugin);
+    const groups = tab.getSettingDefinitions().filter((item) => "items" in item) as Array<{
+      heading: string;
+      items: Array<{ name: string; visible: boolean | (() => boolean); control: { key: string } }>;
+    }>;
+    const items = groups.flatMap((group) => group.items);
+
+    expect(items.map((item) => item.name)).toEqual(
+      Setting.instances
+        .filter((setting) => setting.components.length)
+        .map((setting) => setting.nameEl.textContent),
+    );
+    for (const item of items) expect(tab.getControlValue(item.control.key)).toBeDefined();
+
+    const accent = items.find((item) => item.control.key === "divider.customAccent")!;
+    const accentVisible = accent.visible as () => boolean;
+    expect(accentVisible()).toBe(false);
+    await tab.setControlValue("divider.accentSource", "custom");
+    expect(accentVisible()).toBe(true);
+    expect(plugin.settings.divider).toEqual({ ...DEFAULT_SETTINGS.divider, accentSource: "custom" });
+    expect(plugin.saveData).toHaveBeenCalledOnce();
   });
 
   it("saves once and refreshes in place for a control change", async () => {

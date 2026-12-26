@@ -7,8 +7,9 @@ const UI_LANGUAGE = (() => {
   try {
     const getLanguage = (obsidian as { getLanguage?: () => string }).getLanguage;
     if (typeof getLanguage === "function") return String(getLanguage() || "en");
-    return window.localStorage.getItem("language") || "en";
-  } catch (_) {
+    // Before Obsidian 1.8. Obsidian sets moment's locale to the interface language.
+    return obsidian.moment.locale() || "en";
+  } catch {
     return "zh";
   }
 })();
