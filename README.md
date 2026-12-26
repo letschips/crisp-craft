@@ -160,7 +160,14 @@ Open **Settings → Crisp Craft**. The interface follows your Obsidian language:
 
 Crisp Craft is free and needs no activation code.
 
-**BRAT (recommended until it is listed in Community plugins)**
+**Community plugins (recommended)**
+
+1. Open the [Crisp Craft page](https://community.obsidian.md/plugins/crisp-craft) and choose **Add to Obsidian**, or search for **Crisp Craft** in **Settings → Community plugins → Browse**.
+2. Install and enable it.
+
+The listing is new. If the app cannot find it yet, use BRAT or install it manually.
+
+**BRAT**
 
 1. Install and enable [BRAT](https://github.com/TfTHacker/obsidian42-brat).
 2. Run **BRAT: Add a beta plugin for testing** and enter `letschips/crisp-craft`.
