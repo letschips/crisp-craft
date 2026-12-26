@@ -1,6 +1,6 @@
 # Crisp Craft
 
-> Craft-inspired Reading View polish for Obsidian, designed for transparent and glass workflows.
+> Style dividers, headings, quotes, callouts, images, attachments, and tables in Reading view.
 
 Part of the **Crisp Series** for Obsidian by [letschips](https://github.com/letschips).
 
@@ -136,15 +136,15 @@ Crisp Ecosystem Token (--cs-accent-primary)
 
 ## ⚙️ Settings
 
-Open **Settings → Crisp Craft**. The panel is localised in Chinese; the labels it renders are given in parentheses below.
+Open **Settings → Crisp Craft**. The interface follows your Obsidian language: English, Simplified Chinese or Traditional Chinese.
 
-- **Global** (全局): Toggle plugin enablement, adjust visual intensity (`轻柔` / `均衡` / `浓郁`), select the accent source used by every component (`Crisp` / `Obsidian` / `自定义`), and pick a custom accent color.
-- **Divider** (分隔线): Enable/disable, choose default style (`波纹` / `极简` / `圆点` / `笔刷` / `胶带` / `玻璃`).
-- **Heading** (标题): Enable/disable, select style (`编辑风` / `简洁` / `标记`).
-- **Quote / Callout** (引用 / Callout): Enable/disable, select style (`玻璃边` / `边线` / `极简`).
-- **Image** (图片): Enable/disable, toggle rounded corners, select frame style (`无` / `细腻` / `玻璃`).
-- **Attachment** (附件): Enable/disable, select card style (`紧凑` / `柔和`).
-- **Table** (表格): Toggle enhanced table styling.
+- **Global**: Toggle plugin enablement, adjust visual intensity (`Subtle` / `Balanced` / `Rich`), select the accent source used by every component (`Crisp` / `Obsidian` / `Custom`), and pick a custom accent color.
+- **Divider**: Enable/disable, choose default style (`Wave` / `Minimal` / `Dots` / `Brush` / `Tape` / `Glass`).
+- **Heading**: Enable/disable, select style (`Editorial` / `Clean` / `Marker`).
+- **Quote / Callout**: Enable/disable, select style (`Glass edge` / `Edge` / `Minimal`).
+- **Image**: Enable/disable, toggle rounded corners, select frame style (`None` / `Subtle` / `Glass`).
+- **Attachment**: Enable/disable, select card style (`Compact` / `Soft`).
+- **Table**: Toggle enhanced table styling.
 
 *All settings changes update already-open Reading View tabs immediately without requiring an app reload.*
 
@@ -152,7 +152,7 @@ Open **Settings → Crisp Craft**. The panel is localised in Chinese; the labels
 
 ## ⌨️ Command Palette
 
-- `Crisp Craft: Toggle Reading View enhancement` (开启 / 关闭阅读视图增强): Quickly toggle the entire plugin on or off.
+- `Crisp Craft: Toggle Reading View enhancement`: Quickly toggle the entire plugin on or off.
 
 ---
 

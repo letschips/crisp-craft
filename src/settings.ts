@@ -171,32 +171,20 @@ interface CrispCraftSettingsHost extends Plugin {
 
 type SettingOption<T extends string> = readonly [value: T, label: string];
 
-// styles.css is scoped to the Reading View, so the settings header is styled inline.
 function addBrandHeader(containerEl: HTMLElement, name: string, slogan: string): void {
-  const title = document.createElement("h2");
-  title.textContent = name;
-  title.className = "crisp-brand-title";
-  title.style.cssText = "margin:0;padding:0;font-size:1.35rem;font-weight:650;";
-  const subtitle = document.createElement("p");
-  subtitle.textContent = slogan;
-  subtitle.className = "crisp-brand-slogan";
-  subtitle.style.cssText =
-    "margin:6px 0 1.25rem;color:var(--text-muted);font-size:0.88rem;line-height:1.45;";
-  containerEl.append(title, subtitle);
+  containerEl.createEl("h2", { text: name, cls: "crisp-craft-settings-title" });
+  containerEl.createEl("p", { text: slogan, cls: "crisp-craft-settings-slogan" });
 }
 
 function addGroupHeading(containerEl: HTMLElement, title: string): void {
-  const heading = document.createElement("h2");
-  heading.textContent = title;
-  heading.className = "crisp-craft-settings-heading";
-  containerEl.appendChild(heading);
+  containerEl.createEl("h2", { text: title, cls: "crisp-craft-settings-heading" });
 }
 
 function addToggleSetting(
   containerEl: HTMLElement,
   name: string,
   value: boolean,
-  onChange: (value: boolean) => void,
+  onChange: (value: boolean) => void | Promise<void>,
 ): Setting {
   return new Setting(containerEl).setName(name).addToggle((toggle) => {
     toggle.setValue(value).onChange(onChange);
@@ -208,7 +196,7 @@ function addDropdownSetting<T extends string>(
   name: string,
   value: T,
   options: readonly SettingOption<T>[],
-  onChange: (value: T) => void,
+  onChange: (value: T) => void | Promise<void>,
 ): Setting {
   return new Setting(containerEl).setName(name).addDropdown((dropdown) => {
     for (const [optionValue, label] of options) {

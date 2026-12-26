@@ -61,7 +61,7 @@ export default class CrispCraftPlugin extends Plugin {
 
   async onload(): Promise<void> {
     this.unloaded = false;
-    const raw = await this.loadData();
+    const raw: unknown = await this.loadData();
     if (this.unloaded) return;
     await this.protectUnreadableData(raw);
     if (this.unloaded) return;

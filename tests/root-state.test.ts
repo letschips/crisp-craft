@@ -414,7 +414,7 @@ describe("Reading View CSS tokens", () => {
     expect(tokenBlock()).toContain(
       "--cc-unit: var(--font-text-size, 16px)",
     );
-    expect(css).not.toMatch(/\d(?:\.\d+)?rem\b/);
+    expect(css.split("/* Settings tab header")[0]).not.toMatch(/\d(?:\.\d+)?rem\b/);
   });
 
   it("routes obsidian and custom accent sources explicitly", () => {

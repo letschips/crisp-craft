@@ -1,5 +1,18 @@
 import { vi } from "vitest";
 
+// Obsidian adds these helpers to every HTMLElement.
+if (typeof HTMLElement !== "undefined") {
+  Object.assign(HTMLElement.prototype, {
+    createEl(this: HTMLElement, tag: string, options: { text?: string; cls?: string } = {}): HTMLElement {
+      const el = document.createElement(tag);
+      if (options.text) el.textContent = options.text;
+      if (options.cls) el.className = options.cls;
+      this.appendChild(el);
+      return el;
+    },
+  });
+}
+
 export class Plugin {
   app: unknown;
   loadData = vi.fn(async (): Promise<unknown> => null);

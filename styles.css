@@ -972,3 +972,18 @@
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
+/* Settings tab header: the only rules outside the Reading View. */
+h2.crisp-craft-settings-title {
+  margin: 0;
+  padding: 0;
+  font-size: 1.35rem;
+  font-weight: 650;
+}
+
+p.crisp-craft-settings-slogan {
+  margin: 6px 0 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}

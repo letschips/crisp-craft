@@ -27,9 +27,9 @@ export function toHant(text: string): string {
     let out = "";
     for (let i = 0; i < text.length; ) {
       let n = Math.min(max, text.length - i);
-      while (n > 0 && !map.has(text.substr(i, n))) n--;
+      while (n > 0 && !map.has(text.slice(i, i + n))) n--;
       if (n) {
-        out += map.get(text.substr(i, n));
+        out += map.get(text.slice(i, i + n));
         i += n;
       } else {
         out += text[i];

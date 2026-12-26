@@ -128,8 +128,11 @@ describe("Reading View CSS scope", () => {
     expect(violations).toEqual(["h2", "table:hover"]);
   });
 
-  it("scopes every non-comment selector block", () => {
-    expect(unscopedSelectors(css)).toEqual([]);
+  it("scopes every selector block except the settings tab header", () => {
+    expect(unscopedSelectors(css)).toEqual([
+      "h2.crisp-craft-settings-title",
+      "p.crisp-craft-settings-slogan",
+    ]);
   });
 
   it("provides scoped selectors for every V1 component preset", () => {
