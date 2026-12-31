@@ -17,6 +17,8 @@ export type DividerStyle =
   | "brush"
   | "tape"
   | "glass";
+/** "auto" follows the page style, or draws the wave when there is none. */
+export type DividerChoice = DividerStyle | "auto";
 export type AccentSource = "crisp" | "obsidian" | "custom";
 export type HeadingStyle = "editorial" | "clean" | "marker";
 export type QuoteStyle = "glass-edge" | "edge" | "minimal";
@@ -24,13 +26,13 @@ export type ImageFrame = "none" | "subtle" | "glass";
 export type AttachmentStyle = "compact" | "soft";
 
 export interface CrispCraftSettings {
-  schemaVersion: 1;
+  schemaVersion: 2;
   enabled: boolean;
   page: { preset: CraftPreset; compactProperties: boolean; hideRepeatedTitle: boolean };
   intensity: VisualIntensity;
   divider: {
     enabled: boolean;
-    defaultStyle: DividerStyle;
+    defaultStyle: DividerChoice;
     accentSource: AccentSource;
     customAccent: string;
   };
@@ -42,7 +44,7 @@ export interface CrispCraftSettings {
 }
 
 export const DEFAULT_SETTINGS: CrispCraftSettings = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   enabled: true,
   // Obsidian cannot tell a new install from an old one whose settings were never
   // changed, so an update must not restyle notes by itself.
@@ -50,7 +52,7 @@ export const DEFAULT_SETTINGS: CrispCraftSettings = {
   intensity: "balanced",
   divider: {
     enabled: true,
-    defaultStyle: "wave",
+    defaultStyle: "auto",
     accentSource: "crisp",
     customAccent: "#5B8CFF",
   },
@@ -100,6 +102,17 @@ function colorOr(value: unknown, fallback: string): string {
   return color.toUpperCase();
 }
 
+// Version 1 stored "wave" for everyone who never picked a divider, so it cannot count
+// as a choice that overrides the page style. Any other stored style was picked.
+function storedDividerStyle(data: DataRecord, divider: DataRecord): unknown {
+  const current = typeof data.schemaVersion === "number" && data.schemaVersion >= 2;
+  return !current && divider.defaultStyle === "wave" ? "auto" : divider.defaultStyle;
+}
+
+export function resolveDividerStyle(choice: DividerChoice): DividerStyle {
+  return choice === "auto" ? "wave" : choice;
+}
+
 export function normalizeSettings(raw: unknown): CrispCraftSettings {
   const data = asRecord(raw);
   const page = asRecord(data.page);
@@ -111,7 +124,7 @@ export function normalizeSettings(raw: unknown): CrispCraftSettings {
   const table = asRecord(data.table);
 
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     enabled: booleanOr(data.enabled, DEFAULT_SETTINGS.enabled),
     page: {
       preset: enumOr(
@@ -136,8 +149,8 @@ export function normalizeSettings(raw: unknown): CrispCraftSettings {
     divider: {
       enabled: booleanOr(divider.enabled, DEFAULT_SETTINGS.divider.enabled),
       defaultStyle: enumOr(
-        divider.defaultStyle,
-        ["wave", "minimal", "dots", "brush", "tape", "glass"],
+        storedDividerStyle(data, divider),
+        ["auto", "wave", "minimal", "dots", "brush", "tape", "glass"],
         DEFAULT_SETTINGS.divider.defaultStyle,
       ),
       accentSource: enumOr(
@@ -252,8 +265,8 @@ function settingGroups(): SettingFieldGroup[] {
           type: "dropdown",
           name: t("样式", "Style"),
           desc: t(
-            "选一套后，下面各部件的样式选项不再生效，开关仍然有效。单篇笔记可以用 craft 属性指定：期刊、卡片、手帐或无。",
-            "A page style replaces the component styles below; their switches still apply. A note can pick its own with the craft property: journal, cards, notebook or none.",
+            "选一套后，除分隔线外，下面各部件的样式选项不再生效，开关仍然有效。单篇笔记可以用 craft 属性指定：期刊、卡片、手帐或无。",
+            "A page style replaces the component styles below, except dividers; their switches still apply. A note can pick its own with the craft property: journal, cards, notebook or none.",
           ),
           options: {
             none: t("不使用", "None"),
@@ -283,7 +296,12 @@ function settingGroups(): SettingFieldGroup[] {
           key: "divider.defaultStyle",
           type: "dropdown",
           name: t("默认样式", "Default style"),
+          desc: t(
+            "自动：跟随整套样式，没有使用整套样式时为波纹。",
+            "Automatic follows the page style, or uses Wave without one.",
+          ),
           options: {
+            auto: t("自动", "Automatic"),
             wave: t("波纹", "Wave"),
             minimal: t("极简", "Minimal"),
             dots: t("圆点", "Dots"),

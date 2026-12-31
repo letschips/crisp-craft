@@ -45,7 +45,7 @@ Choose one in **Settings → Crisp Craft → Page style**. It is off by default,
 - **Journal** (long reads): Centered serif title, a larger opening paragraph, ruled tables and short quotes set large.
 - **Notebook** (diary): Pen strokes under headings, quotes on paper slips, and photos held by tape.
 
-A page style also covers what the components below leave alone: the note title, properties, code blocks (with the language name), lists, highlights, links and footnotes. While one is active it replaces the per-component styles, but every component switch still works. Your own `> [!divider|wave]` dividers keep the style you named.
+A page style also covers what the components below leave alone: the note title, properties, code blocks (with the language name), lists, highlights, links and footnotes. While one is active it replaces the per-component styles, but every component switch still works. Dividers are the exception: pick a default divider style to use it with any page style, or leave it on Automatic to follow the page style. Your own `> [!divider|wave]` dividers keep the style you named.
 
 Two options apply only with a page style:
 

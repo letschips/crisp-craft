@@ -53,6 +53,18 @@ describe("page style", () => {
     expect(el.dataset.ccTable).toBeUndefined();
   });
 
+  it("lets a divider picked by name win over the page style", () => {
+    const divider = (preset: string, defaultStyle: string) => {
+      const el = root();
+      applyRootState(el, normalizeSettings({ schemaVersion: 2, page: { preset }, divider: { defaultStyle } }));
+      return el.dataset.ccDividerDefault;
+    };
+    expect(divider("cards", "auto")).toBe("preset");
+    expect(divider("cards", "tape")).toBe("tape");
+    expect(divider("cards", "wave")).toBe("wave");
+    expect(divider("none", "auto")).toBe("wave");
+  });
+
   it("lets a note choose or refuse a page style, and drops state when it changes back", () => {
     const el = root();
     const settings = normalizeSettings({ page: { preset: "cards" } });

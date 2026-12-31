@@ -1,6 +1,7 @@
-import type {
-  CrispCraftSettings,
-  DividerStyle,
+import {
+  resolveDividerStyle,
+  type CrispCraftSettings,
+  type DividerStyle,
 } from "./settings";
 
 export const DIVIDER_STYLES = new Set<DividerStyle>([
@@ -125,7 +126,7 @@ export function decorateDividers(
     }
 
     const named = namedStyle(target);
-    const styleClass = `cc-divider-${named ?? settings.divider.defaultStyle}`;
+    const styleClass = `cc-divider-${named ?? resolveDividerStyle(settings.divider.defaultStyle)}`;
     if (!target.classList.contains("cc-divider-callout")) originalAccessibility.set(target, {
       role: target.getAttribute("role"),
       orientation: target.getAttribute("aria-orientation"),

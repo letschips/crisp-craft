@@ -5,7 +5,7 @@ import {
 } from "./attachment";
 import { clearDividerDecorations, decorateDividers } from "./divider";
 import { resolvePreset } from "./preset";
-import type { CrispCraftSettings } from "./settings";
+import { resolveDividerStyle, type CrispCraftSettings } from "./settings";
 
 const ENABLED_CLASS = "crisp-craft-enabled";
 const CUSTOM_ACCENT_PROPERTY = "--cc-user-accent";
@@ -44,7 +44,11 @@ export function applyRootState(
     if (settings.page.compactProperties) attributes["data-cc-properties"] = "compact";
     if (settings.page.hideRepeatedTitle) attributes["data-cc-title"] = "once";
   }
-  if (settings.divider.enabled) attributes["data-cc-divider-default"] = paged ? "preset" : settings.divider.defaultStyle;
+  // A divider picked by name wins over the page style; "auto" follows it.
+  if (settings.divider.enabled) {
+    const { defaultStyle } = settings.divider;
+    attributes["data-cc-divider-default"] = paged && defaultStyle === "auto" ? "preset" : resolveDividerStyle(defaultStyle);
+  }
   if (settings.heading.enabled) attributes["data-cc-heading-style"] = paged ? "preset" : settings.heading.style;
   if (settings.quote.enabled) attributes["data-cc-quote-style"] = paged ? "preset" : settings.quote.style;
   if (settings.image.enabled) {

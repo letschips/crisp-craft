@@ -57,15 +57,15 @@ function renderSection(
 }
 
 describe("settings normalization", () => {
-  it("defines the exact V1 defaults", () => {
+  it("defines the exact V2 defaults", () => {
     expect(DEFAULT_SETTINGS).toEqual({
-      schemaVersion: 1,
+      schemaVersion: 2,
       enabled: true,
       page: { preset: "none", compactProperties: true, hideRepeatedTitle: true },
       intensity: "balanced",
       divider: {
         enabled: true,
-        defaultStyle: "wave",
+        defaultStyle: "auto",
         accentSource: "crisp",
         customAccent: "#5B8CFF",
       },
@@ -89,6 +89,14 @@ describe("settings normalization", () => {
     expect(result.image.frame).toBe("subtle");
   });
 
+  it("treats the wave stored by version 1 as never chosen", () => {
+    const style = (schemaVersion: number, defaultStyle: string) =>
+      normalizeSettings({ schemaVersion, divider: { defaultStyle } }).divider.defaultStyle;
+    expect(style(1, "wave")).toBe("auto");
+    expect(style(1, "tape")).toBe("tape");
+    expect(style(2, "wave")).toBe("wave");
+  });
+
   it("falls back from invalid enum values", () => {
     const result = normalizeSettings({
       intensity: "neon",
@@ -96,7 +104,7 @@ describe("settings normalization", () => {
     });
 
     expect(result.intensity).toBe("balanced");
-    expect(result.divider.defaultStyle).toBe("wave");
+    expect(result.divider.defaultStyle).toBe("auto");
   });
 
   it("rejects invalid top-level and nested value types", () => {
@@ -134,7 +142,7 @@ describe("settings normalization", () => {
     });
 
     expect(result).toEqual({
-      schemaVersion: 1,
+      schemaVersion: 2,
       enabled: false,
       page: { preset: "journal", compactProperties: false, hideRepeatedTitle: false },
       intensity: "rich",
@@ -172,8 +180,8 @@ describe("settings normalization", () => {
     const second = normalizeSettings({});
 
     first.divider.defaultStyle = "dots";
-    expect(second.divider.defaultStyle).toBe("wave");
-    expect(DEFAULT_SETTINGS.divider.defaultStyle).toBe("wave");
+    expect(second.divider.defaultStyle).toBe("auto");
+    expect(DEFAULT_SETTINGS.divider.defaultStyle).toBe("auto");
   });
 });
 
@@ -324,7 +332,7 @@ describe("settings tab", () => {
     expect(text.indexOf("自定义强调色")).toBeLessThan(text.indexOf("启用分隔线"));
   });
 
-  it("renders the exact V1 defaults and dropdown options", () => {
+  it("renders the exact V2 defaults and dropdown options", () => {
     renderTab(createPlugin());
 
     expect(
@@ -347,6 +355,7 @@ describe("settings tab", () => {
       componentNamed("默认样式", DropdownComponent),
     ).toMatchObject({
       options: [
+        { value: "auto", label: "自动" },
         { value: "wave", label: "波纹" },
         { value: "minimal", label: "极简" },
         { value: "dots", label: "圆点" },
@@ -354,7 +363,7 @@ describe("settings tab", () => {
         { value: "tape", label: "胶带" },
         { value: "glass", label: "玻璃" },
       ],
-      value: "wave",
+      value: "auto",
     });
     expect(
       componentNamed("强调色来源", DropdownComponent),
