@@ -1586,18 +1586,13 @@
   --cc-divider-mask-repeat: no-repeat;
   --cc-divider-gap: calc(var(--cc-unit) * 2.4);
 }
+/* A printer's swelled rule: full in the middle, drawn out to a point at each end. */
 .markdown-reading-view.crisp-craft-enabled:not(#cc-priority)[data-cc-preset=journal][data-cc-divider-default=preset] :is(hr.cc-divider, .callout.cc-divider-callout.cc-divider-auto) {
-  --cc-divider-height: 6px;
-  --cc-divider-background-color: transparent;
-  --cc-divider-background-image:
-    radial-gradient(
-      circle,
-      var(--cc-muted) 1.7px,
-      transparent 2.2px);
-  --cc-divider-background-repeat: repeat-x;
-  --cc-divider-background-size: calc(var(--cc-unit) * 1.5) 6px;
-  --cc-divider-mask-image: linear-gradient(#000, #000);
-  --cc-divider-mask-size: calc(var(--cc-unit) * 4.5) 6px;
+  --cc-divider-height: calc(var(--cc-unit) * 0.25);
+  --cc-divider-background-color: var(--cc-muted);
+  --cc-divider-background-image: none;
+  --cc-divider-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 4'%3E%3Cpath d='M0 2C40 1.75 66 .8 88 .8S136 1.75 176 2C136 2.25 110 3.2 88 3.2S40 2.25 0 2Z'/%3E%3C/svg%3E");
+  --cc-divider-mask-size: min(100%, calc(var(--cc-unit) * 11)) 100%;
 }
 .markdown-reading-view.crisp-craft-enabled:not(#cc-priority)[data-cc-preset=cards][data-cc-divider-default=preset] :is(hr.cc-divider, .callout.cc-divider-callout.cc-divider-auto) {
   --cc-divider-height: 4px;
@@ -1606,12 +1601,13 @@
   --cc-divider-background-size: calc(var(--cc-unit) * 2.8) 4px;
   --cc-divider-mask-image: none;
 }
+/* One pen line that curls into a few loops and runs on. */
 .markdown-reading-view.crisp-craft-enabled:not(#cc-priority)[data-cc-preset=notebook][data-cc-divider-default=preset] :is(hr.cc-divider, .callout.cc-divider-callout.cc-divider-auto) {
-  --cc-divider-height: 14px;
+  --cc-divider-height: calc(var(--cc-unit) * 1.375);
   --cc-divider-background-color: var(--cc-pen);
   --cc-divider-background-image: none;
-  --cc-divider-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14'%3E%3Cpath d='M4 8C20 2 28 12 42 7S66 3 80 7s24 5 38 0 24-3 38 1' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
-  --cc-divider-mask-size: calc(var(--cc-unit) * 9) 14px;
+  --cc-divider-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 22'%3E%3Cpath d='M4 16.4C22 14.9 46 15.4 68 16C81.6 16.4 85 5.6 77.5 5.6C69.7 5.6 70.7 16 85 16.3C100.2 16.7 104 2.6 95.6 2.6C86.9 2.6 88 15.7 104 16C117.6 16.4 121 6.4 113.5 6.4C105.7 6.4 106.7 15.5 121 15.8C142 15.4 168 16.6 188 14.6' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --cc-divider-mask-size: min(100%, calc(var(--cc-unit) * 12)) 100%;
 }
 .markdown-reading-view.crisp-craft-enabled:not(#cc-priority):is([data-cc-preset=journal], [data-cc-preset=notebook])[data-cc-quote-style] .markdown-preview-section .callout:not([data-callout=divider]):not(.cc-divider-callout) > .callout-title {
   padding: 0;
