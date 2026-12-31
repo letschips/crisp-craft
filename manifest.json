@@ -1,7 +1,7 @@
 {
   "id": "crisp-craft",
   "name": "Crisp Craft",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "minAppVersion": "1.6.0",
   "description": "Style dividers, headings, quotes, callouts, images, attachments, and tables in Reading view.",
   "author": "Crisp",
