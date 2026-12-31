@@ -41,9 +41,9 @@ Crisp Craft strictly adheres to the following principles:
 
 Choose one in **Settings → Crisp Craft → Page style**. It is off by default, so notes keep their current look until you turn it on.
 
-- **Cards** (recommended): Rounded, softly raised blocks for quotes, callouts, tables, code and images.
-- **Journal**: Centered serif title, a larger opening paragraph, ruled tables and short quotes set large.
-- **Notebook**: Pen strokes under headings, quotes on paper slips, and photos held by tape.
+- **Cards** (everyday notes): Rounded, softly raised blocks for quotes, callouts, tables, code and images.
+- **Journal** (long reads): Centered serif title, a larger opening paragraph, ruled tables and short quotes set large.
+- **Notebook** (diary): Pen strokes under headings, quotes on paper slips, and photos held by tape.
 
 A page style also covers what the components below leave alone: the note title, properties, code blocks (with the language name), lists, highlights, links and footnotes. While one is active it replaces the per-component styles, but every component switch still works. Your own `> [!divider|wave]` dividers keep the style you named.
 
@@ -90,12 +90,12 @@ For explicit style selection per section, use Obsidian callout metadata:
 > [!divider|glass]
 ```
 
-- `wave`: A short, even wave centered on the line, fading out at both ends.
-- `minimal`: A hairline that is strongest in the middle and fades at both ends.
-- `dots`: A centered three-dot section break.
-- `brush`: A single tapered brush stroke with dry-brush streaks.
-- `tape`: A short, slightly tilted strip of translucent tape with torn ends.
-- `glass`: A small translucent capsule resting on a fading hairline.
+- `wave`: A hairline that swells into a ripple in the middle and settles again.
+- `minimal`: A short, even hairline.
+- `dots`: Three widely spaced dots, the middle one darkest.
+- `brush`: One ink stroke, pressed at the start and running dry at the end.
+- `tape`: A slightly tilted strip of striped washi tape with pinked ends.
+- `glass`: A single clear glass bead.
 
 A callout with your own title or content (`> [!divider|wave] Chapter two`) stays a normal callout, so no text is hidden.
 

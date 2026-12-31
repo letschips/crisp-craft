@@ -257,9 +257,9 @@ function settingGroups(): SettingFieldGroup[] {
           ),
           options: {
             none: t("不使用", "None"),
-            cards: t("卡片（推荐）", "Cards (recommended)"),
-            journal: t("期刊", "Journal"),
-            notebook: t("手帐", "Notebook"),
+            cards: t("卡片（日常笔记）", "Cards (everyday notes)"),
+            journal: t("期刊（长文）", "Journal (long reads)"),
+            notebook: t("手帐（日记）", "Notebook (diary)"),
           },
         },
         {

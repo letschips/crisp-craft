@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- 重画六种分隔线：波纹、极简、圆点、笔刷、胶带、玻璃，大小跟随正文字号；已有笔记里的写法不变。
+- 整套样式的三个选项写明适用场景：卡片（日常笔记）、期刊（长文）、手帐（日记）。
+
 ## [0.5.0] - 2026-12-31
 
 ### Added

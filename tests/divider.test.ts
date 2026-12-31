@@ -313,7 +313,7 @@ describe("divider CSS", () => {
 
   it("hardens native hr properties against theme rules with ID-level specificity", () => {
     expect(css).toContain("height: var(--cc-divider-height)");
-    expect(css).toContain("margin: var(--cc-divider-gap) 0");
+    expect(css).toContain("margin: var(--cc-divider-gap) auto");
     expect(css).toContain(
       "background-image: var(--cc-divider-background-image)",
     );

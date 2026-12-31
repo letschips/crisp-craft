@@ -228,6 +228,23 @@ describe("Reading View CSS scope", () => {
     }
   });
 
+  it("does not let a component divider leak its shape into a page style", () => {
+    // A page style's divider still carries the class of the default style (say, the
+    // round glass bead), so every shape token that style sets must be reset.
+    const tokens = (part: string) =>
+      new Set(
+        blocks
+          .filter((block) => block.selector.includes(part))
+          .flatMap((block) => block.declarations.match(/--cc-divider-(?:width|border-radius|box-shadow)(?=:)/g) ?? []),
+      );
+    const shaped = ["wave", "minimal", "dots", "brush", "tape", "glass"].flatMap((style) => [
+      ...tokens(`.cc-divider-callout.cc-divider-${style}`),
+    ]);
+    expect(shaped).toContain("--cc-divider-box-shadow");
+    const reset = tokens("[data-cc-divider-default=preset] :is(hr.cc-divider");
+    for (const token of shaped) expect(reset).toContain(token);
+  });
+
   it("keeps pointer-only table hover styles inside a hover media query", () => {
     const hoverBlocks = blocks.filter(
       (block) =>

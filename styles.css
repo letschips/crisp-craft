@@ -87,12 +87,14 @@
     transparent
   );
   --cc-divider-opacity: 0.82;
+  --cc-divider-glass-light: 0.85;
   --cc-divider-gap: clamp(calc(var(--cc-unit) * 1.4), 4vw, calc(var(--cc-unit) * 2.4));
 }
 
 .theme-dark .markdown-reading-view.crisp-craft-enabled {
   --cc-accent-ink: color-mix(in srgb, var(--cc-accent) 58%, var(--cc-text));
-  --cc-divider-ink: color-mix(in srgb, var(--cc-accent) 58%, var(--cc-text));
+  --cc-divider-ink: color-mix(in srgb, var(--cc-accent) 40%, var(--cc-text));
+  --cc-divider-glass-light: 0.5;
 }
 
 .markdown-reading-view.crisp-craft-enabled[data-cc-accent-source="obsidian"] {
@@ -155,6 +157,7 @@
   hr.cc-divider,
   .callout.cc-divider-callout
 ) {
+  --cc-divider-width: 100%;
   --cc-divider-height: 1px;
   --cc-divider-border: 0;
   --cc-divider-border-radius: 0;
@@ -174,8 +177,8 @@
   position: relative;
   box-sizing: border-box;
   display: block;
-  width: 100%;
   min-width: 0;
+  max-width: 100%;
   opacity: var(--cc-divider-opacity);
 }
 
@@ -185,8 +188,9 @@
   hr.cc-divider,
   .callout.cc-divider-callout
 ) {
+  width: var(--cc-divider-width);
   height: var(--cc-divider-height);
-  margin: var(--cc-divider-gap) 0;
+  margin: var(--cc-divider-gap) auto;
   padding: 0;
   border: var(--cc-divider-border);
   border-radius: var(--cc-divider-border-radius);
@@ -230,92 +234,76 @@
 }
 
 /* Ornaments are drawn once and centered rather than tiled across the line,
-   so no style shows tile seams; masks keep every shape in the accent colour. */
+   so no style shows tile seams; masks keep every shape in the accent colour.
+   Sizes follow the text size, so an ornament keeps its proportion to the note. */
 
-/* Minimal: a hairline that is strongest in the middle and fades at both ends. */
+/* Minimal: a short, even hairline. */
 .markdown-reading-view.crisp-craft-enabled
   .callout.cc-divider-callout.cc-divider-minimal,
 .markdown-reading-view.crisp-craft-enabled[data-cc-divider-default="minimal"] hr.cc-divider {
-  --cc-divider-height: 1px;
-  --cc-divider-background-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--cc-divider-muted) 18%,
-    var(--cc-divider-line) 50%,
-    var(--cc-divider-muted) 82%,
-    transparent 100%
-  );
-  --cc-divider-background-repeat: no-repeat;
+  --cc-divider-width: calc(var(--cc-unit) * 5);
+  --cc-divider-background-color: var(--cc-divider-line);
 }
 
-/* Wave: one short, even wave whose ends fade into the page. */
+/* Wave: a hairline that swells into a ripple and settles again. */
 .markdown-reading-view.crisp-craft-enabled
   .callout.cc-divider-callout.cc-divider-wave,
 .markdown-reading-view.crisp-craft-enabled[data-cc-divider-default="wave"] hr.cc-divider {
-  --cc-divider-height: 12px;
+  --cc-divider-height: calc(var(--cc-unit) * 1);
   --cc-divider-background-color: var(--cc-divider-line);
-  --cc-divider-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 0 148 12'%3E%3Cdefs%3E%3ClinearGradient id='f'%3E%3Cstop offset='0' stop-color='white' stop-opacity='0'/%3E%3Cstop offset='.22' stop-color='white'/%3E%3Cstop offset='.78' stop-color='white'/%3E%3Cstop offset='1' stop-color='white' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 6Q6 1.5 12 6T24 6 T36 6 T48 6 T60 6 T72 6 T84 6 T96 6 T108 6 T120 6 T132 6 T144 6' fill='none' stroke='url%28%23f%29' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
+  --cc-divider-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 16'%3E%3Cdefs%3E%3ClinearGradient id='f' gradientUnits='userSpaceOnUse' x2='384'%3E%3Cstop stop-opacity='0'/%3E%3Cstop offset='.28' stop-opacity='.5'/%3E%3Cstop offset='.42'/%3E%3Cstop offset='.58'/%3E%3Cstop offset='.72' stop-opacity='.5'/%3E%3Cstop offset='1' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 8H107.5C115.7 8 118.8 7.7 127 7.7C132.5 7.7 134.5 8.8 140 8.8C145.5 8.8 147.5 6.4 153 6.4C158.5 6.4 160.5 10.6 166 10.6C171.5 10.6 173.5 4.6 179 4.6C184.5 4.6 186.5 11.7 192 11.7C197.5 11.7 199.5 4.6 205 4.6C210.5 4.6 212.5 10.6 218 10.6C223.5 10.6 225.5 6.4 231 6.4C236.5 6.4 238.5 8.8 244 8.8C249.5 8.8 251.5 7.7 257 7.7C265.2 7.7 268.3 8 276.5 8H384' fill='none' stroke='url%28%23f%29' stroke-width='1.3'/%3E%3C/svg%3E");
   --cc-divider-mask-repeat: no-repeat;
-  --cc-divider-mask-size: calc(var(--cc-unit) * 11) 12px;
+  --cc-divider-mask-size: calc(var(--cc-unit) * 24) 100%;
 }
 
-/* Dots: a centered three-dot section break. */
+/* Dots: three widely spaced dots, the middle one darkest. */
 .markdown-reading-view.crisp-craft-enabled
   .callout.cc-divider-callout.cc-divider-dots,
 .markdown-reading-view.crisp-craft-enabled[data-cc-divider-default="dots"] hr.cc-divider {
-  --cc-divider-height: 8px;
+  --cc-divider-height: calc(var(--cc-unit) * 0.375);
   --cc-divider-background-color: var(--cc-divider-line);
-  --cc-divider-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 8'%3E%3Ccircle cx='6' cy='4' r='1.9' fill='white'/%3E%3Ccircle cx='24' cy='4' r='2.4' fill='white'/%3E%3Ccircle cx='42' cy='4' r='1.9' fill='white'/%3E%3C/svg%3E");
+  --cc-divider-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 6'%3E%3Ccircle cx='4' cy='3' r='2' fill-opacity='.6'/%3E%3Ccircle cx='32' cy='3' r='2.2'/%3E%3Ccircle cx='60' cy='3' r='2' fill-opacity='.6'/%3E%3C/svg%3E");
   --cc-divider-mask-repeat: no-repeat;
-  --cc-divider-mask-size: calc(var(--cc-unit) * 3) 8px;
+  --cc-divider-mask-size: min(100%, calc(var(--cc-unit) * 4)) 100%;
 }
 
-/* Brush: a single tapered stroke with a few dry-brush streaks. */
+/* Brush: one ink stroke, pressed at the start and running dry at the end. */
 .markdown-reading-view.crisp-craft-enabled
   .callout.cc-divider-callout.cc-divider-brush,
 .markdown-reading-view.crisp-craft-enabled[data-cc-divider-default="brush"] hr.cc-divider {
-  --cc-divider-height: 16px;
+  --cc-divider-height: calc(var(--cc-unit) * 0.875);
   --cc-divider-background-color: var(--cc-divider-line);
-  --cc-divider-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16'%3E%3Cdefs%3E%3Cmask id='m'%3E%3Crect width='240' height='16' fill='white'/%3E%3Cpath d='M146 6.6C176 6.9 204 7.7 230 8.5' fill='none' stroke='black' stroke-width='.8'/%3E%3Cpath d='M178 9.3C196 9.2 212 9 226 8.8' fill='none' stroke='black' stroke-width='.6'/%3E%3Cpath d='M70 9.4C96 9.2 120 9.1 140 9.1' fill='none' stroke='black' stroke-width='.45'/%3E%3C/mask%3E%3C/defs%3E%3Cpath mask='url%28%23m%29' d='M8 5.2C50 4.2 110 3.8 160 4.6S222 6.6 237 8.2C220 9.4 170 10.6 120 11.2S40 12.2 10 11.6C5 11.2 3 9.2 3.6 7.6S6 5.4 8 5.2Z' fill='white'/%3E%3C/svg%3E");
+  --cc-divider-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 208 14'%3E%3Cmask id='m'%3E%3Cpath fill='%23fff' d='M0 0h208v14H0z'/%3E%3Cpath d='M132 6.1C156 6.3 182 6.9 207 7.3M164 8.2C180 8.5 194 8.6 207 8.5M176 5.4C188 5.6 198 6 207 6.3' fill='none' stroke='%23000' stroke-width='.55' stroke-linecap='round'/%3E%3C/mask%3E%3Cpath mask='url%28%23m%29' d='M5 5.1Q5 5.1 9.5 4.7Q14 4.2 18.5 3.9Q23 3.6 27.5 3.6Q32 3.7 36.5 3.8Q41 3.8 45.5 3.8Q50 3.8 54.5 3.9Q59 3.9 63.5 3.9Q68 4 72.5 4Q77 4 81.5 4Q86 3.9 90.5 3.9Q95 3.9 99.5 3.9Q104 3.9 108.5 3.9Q113 3.9 117.5 3.9Q122 3.9 126.5 3.8Q131 3.6 135.5 3.7Q140 3.7 144.5 3.8Q149 3.9 153.5 3.9Q158 3.9 162.5 4Q167 4.1 171.5 4.1Q176 4.2 180.5 4.4Q185 4.6 189.5 5.1Q194 5.7 198.5 6.4Q206 6.6 203.3 8.4Q203.3 8.4 199 8.6Q194.8 8.9 189.9 9.1Q185.1 9.4 180.4 9.3Q175.7 9.1 171 9Q166.3 8.8 162.3 8.8Q158.3 8.7 153.2 8.5Q148.1 8.2 144 8.1Q139.8 7.9 135.2 7.8Q130.5 7.7 126.5 7.6Q122.5 7.5 117.5 7.5Q112.6 7.4 107.9 7.3Q103.3 7.1 99 7.2Q94.7 7.3 90.7 7.4Q86.8 7.4 82.1 7.5Q77.4 7.5 72.3 7.6Q67.2 7.7 63.1 7.9Q58.9 8.1 54.7 8.2Q50.4 8.2 45.4 8.4Q40.5 8.7 36.4 9Q32.4 9.2 27.9 9.5Q23.5 9.7 19 9.6Q14.5 9.4 10.2 9.1Q1.6 8 5 5.1Z'/%3E%3C/svg%3E");
   --cc-divider-mask-repeat: no-repeat;
-  --cc-divider-mask-size: min(100%, calc(var(--cc-unit) * 15)) 16px;
+  --cc-divider-mask-size: min(100%, calc(var(--cc-unit) * 13)) 100%;
 }
 
-/* Tape: a short, slightly tilted strip of washi tape with torn ends. */
+/* Tape: a slightly tilted strip of striped washi tape with pinked ends. */
 .markdown-reading-view.crisp-craft-enabled
   .callout.cc-divider-callout.cc-divider-tape,
 .markdown-reading-view.crisp-craft-enabled[data-cc-divider-default="tape"] hr.cc-divider {
-  --cc-divider-height: 24px;
-  --cc-divider-background-color: color-mix(
-    in srgb,
-    var(--cc-divider-ink) calc(var(--cc-divider-muted-strength) + 8%),
-    transparent
-  );
-  --cc-divider-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath d='M5 7.2 9 4.6l110-1.9-1.6 2.2 1.8 2.3-1.7 2.2 1.8 2.3-1.7 2.2 1.8 2.3-.6 1.6L9 17.6 6.8 16.1 8.6 13.9 6.4 11.6 8.5 9.4Z' fill='white' fill-opacity='.92' transform='rotate%28-1.4 60 12%29'/%3E%3C/svg%3E");
+  --cc-divider-height: calc(var(--cc-unit) * 1.5);
+  --cc-divider-background-color: var(--cc-divider-line);
+  --cc-divider-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 24'%3E%3Cdefs%3E%3Cpattern id='p' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate%2845%29'%3E%3Cpath d='M0 0h6v6H0z' fill-opacity='.46'/%3E%3Cpath d='M0 0h2v6H0z' fill-opacity='.13'/%3E%3C/pattern%3E%3C/defs%3E%3Cg transform='rotate%28-1.2 56 12%29'%3E%3Cpath d='M5 3H107l-2.2 1.5 2.2 1.5l-2.2 1.5 2.2 1.5l-2.2 1.5 2.2 1.5l-2.2 1.5 2.2 1.5l-2.2 1.5 2.2 1.5l-2.2 1.5 2.2 1.5H5l2.2 -1.5 -2.2 -1.5l2.2 -1.5 -2.2 -1.5l2.2 -1.5 -2.2 -1.5l2.2 -1.5 -2.2 -1.5l2.2 -1.5 -2.2 -1.5l2.2 -1.5 -2.2 -1.5Z' fill='url%28%23p%29'/%3E%3Cpath d='M5 3.4H107M5 20.6H107' stroke='%23000' stroke-opacity='.16' stroke-width='.8'/%3E%3C/g%3E%3C/svg%3E");
   --cc-divider-mask-repeat: no-repeat;
-  --cc-divider-mask-size: calc(var(--cc-unit) * 7.5) 24px;
+  --cc-divider-mask-size: min(100%, calc(var(--cc-unit) * 7)) 100%;
 }
 
-/* Glass: a small translucent capsule resting on a fading hairline. */
+/* Glass: a single clear bead, lit from the upper left. */
 .markdown-reading-view.crisp-craft-enabled
   .callout.cc-divider-callout.cc-divider-glass,
 .markdown-reading-view.crisp-craft-enabled[data-cc-divider-default="glass"] hr.cc-divider {
-  --cc-divider-height: 8px;
-  --cc-divider-background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--cc-divider-line) 55%, white) 0%,
-    var(--cc-divider-line) 100%
-  );
-  --cc-divider-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8'%3E%3Crect x='.5' y='.5' width='39' height='7' rx='3.5' fill='white' fill-opacity='.55' stroke='white' stroke-width='1'/%3E%3C/svg%3E"),
-    linear-gradient(
-      90deg,
-      transparent,
-      rgb(0 0 0 / 50%) 30%,
-      rgb(0 0 0 / 50%) 70%,
-      transparent
-    );
-  --cc-divider-mask-repeat: no-repeat, no-repeat;
-  --cc-divider-mask-size: calc(var(--cc-unit) * 2.75) 8px, 100% 1px;
+  --cc-divider-width: calc(var(--cc-unit) * 0.875);
+  --cc-divider-height: calc(var(--cc-unit) * 0.875);
+  --cc-divider-border-radius: 50%;
+  --cc-divider-background-image:
+    radial-gradient(circle at 34% 28%, rgb(255 255 255 / var(--cc-divider-glass-light)) 6%, transparent 30%),
+    radial-gradient(circle at 62% 78%, rgb(255 255 255 / calc(var(--cc-divider-glass-light) * 0.7)), transparent 48%),
+    linear-gradient(160deg, var(--cc-divider-line), var(--cc-divider-muted));
+  --cc-divider-background-repeat: no-repeat;
+  --cc-divider-box-shadow:
+    inset 0 0 0 0.5px var(--cc-divider-muted),
+    0 3px 6px -2px var(--cc-divider-line);
 }
 
 /* Attachments: class/dataset decoration only, leaving native nodes and handlers intact. */
@@ -1591,6 +1579,9 @@
   --cc-photo-paper: #d9d4c8;
 }
 .markdown-reading-view.crisp-craft-enabled:not(#cc-priority)[data-cc-divider-default=preset] :is(hr.cc-divider, .callout.cc-divider-callout.cc-divider-auto) {
+  --cc-divider-width: 100%;
+  --cc-divider-border-radius: 0;
+  --cc-divider-box-shadow: none;
   --cc-divider-background-repeat: no-repeat;
   --cc-divider-mask-repeat: no-repeat;
   --cc-divider-gap: calc(var(--cc-unit) * 2.4);
