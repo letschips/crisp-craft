@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 未发布
+## [0.5.0] - 2026-12-31
 
 ### Added
 - 新增「整套样式」：卡片、期刊、手帐，选一个就换掉整篇笔记的样子；默认不使用，现有外观不变。
