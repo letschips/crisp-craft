@@ -8,7 +8,9 @@ import {
   type CrispCraftSettings,
 } from "./settings";
 import { clearAttachmentDecorations } from "./attachment";
+import { clearArticleMarks, renameTitleSections } from "./article";
 import { clearDividerDecorations } from "./divider";
+import { findNotePreset, setNotePresetLookup } from "./preset";
 import {
   cancelPendingSections,
   processRenderedSection,
@@ -67,6 +69,7 @@ export default class CrispCraftPlugin extends Plugin {
     if (this.unloaded) return;
     this.settings = normalizeSettings(raw ?? {});
 
+    setNotePresetLookup((root) => findNotePreset(this.app, root));
     this.registerMarkdownPostProcessor((el, ctx) => {
       trackRenderedSection(el, ctx);
       processRenderedSection(el, this.settings);
@@ -78,6 +81,17 @@ export default class CrispCraftPlugin extends Plugin {
     this.registerEvent(this.app.workspace.on("layout-change", refreshRoots));
     this.registerEvent(
       this.app.workspace.on("active-leaf-change", refreshRoots),
+    );
+    // A note's own page style lives in its properties.
+    this.registerEvent(this.app.workspace.on("file-open", refreshRoots));
+    this.registerEvent(this.app.metadataCache.on("changed", (file) => {
+      const isOpen = this.app.workspace.getLeavesOfType("markdown").some(
+        ({ view }) => view instanceof MarkdownView && view.file === file,
+      );
+      if (isOpen) refreshRoots();
+    }));
+    this.registerEvent(
+      this.app.vault.on("rename", (file, oldPath) => renameTitleSections(oldPath, file.path)),
     );
     this.addSettingTab(new CrispCraftSettingTab(this.app, this));
     this.addCommand({
@@ -114,6 +128,7 @@ export default class CrispCraftPlugin extends Plugin {
   onunload(): void {
     this.unloaded = true;
     cancelPendingSections();
+    setNotePresetLookup(null);
     for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
       if (!(view instanceof MarkdownView)) continue;
@@ -122,6 +137,7 @@ export default class CrispCraftPlugin extends Plugin {
       if (!containerEl) continue;
       clearAttachmentDecorations(containerEl);
       clearDividerDecorations(containerEl);
+      clearArticleMarks(containerEl);
 
       for (const root of containerEl.querySelectorAll<HTMLElement>(
         ".markdown-reading-view",

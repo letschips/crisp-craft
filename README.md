@@ -13,6 +13,7 @@ Part of the **Crisp Series** for Obsidian by [letschips](https://github.com/lets
 ### Core Philosophy: *Editing stays clean; reading becomes finished.*
 
 The plugin is not a theme and does **not** introduce an opaque page background, paper layer, or full-screen backdrop. Its sole job is to refine document components:
+- **Page styles**: One choice that restyles the whole note as Journal, Cards or Notebook.
 - **Dividers**: Six decorative separator styles.
 - **Headings**: Editorial hierarchy with restrained accent markers.
 - **Quotes & Callouts**: Glass-edged translucent styling while retaining full callout mechanics.
@@ -33,6 +34,33 @@ Crisp Craft strictly adheres to the following principles:
 5. **Clean Unload**: Disabling or uninstalling immediately returns notes to default Obsidian rendering with zero lingering DOM artifacts.
 6. **Independent**: Functions completely standalone without requiring any other Crisp plugin.
 7. **Original Visual Assets**: All separator patterns and CSS masks are original assets; not copied or extracted from Craft Docs.
+
+---
+
+## 📖 Page Styles
+
+Choose one in **Settings → Crisp Craft → Page style**. It is off by default, so notes keep their current look until you turn it on.
+
+- **Cards** (recommended): Rounded, softly raised blocks for quotes, callouts, tables, code and images.
+- **Journal**: Centered serif title, a larger opening paragraph, ruled tables and short quotes set large.
+- **Notebook**: Pen strokes under headings, quotes on paper slips, and photos held by tape.
+
+A page style also covers what the components below leave alone: the note title, properties, code blocks (with the language name), lists, highlights, links and footnotes. While one is active it replaces the per-component styles, but every component switch still works. Your own `> [!divider|wave]` dividers keep the style you named.
+
+Two options apply only with a page style:
+
+- **Compact properties**: Properties sit in small type under the title instead of in a table.
+- **Hide a repeated title**: If a note opens with a heading identical to its name, the heading is shown once. Your file is not changed.
+
+**One note, one style.** Add a `craft` property to a note to override the setting:
+
+```yaml
+---
+craft: journal
+---
+```
+
+Accepted values: `journal`, `cards`, `notebook`, `none` (or `期刊`, `卡片`, `手帐`, `无`).
 
 ---
 
@@ -79,7 +107,7 @@ A callout with your own title or content (`> [!divider|wave] Chapter two`) stays
 - **Clean**: Spacing and weight enhancements only, without decorative markers.
 - **Marker**: More prominent section indicator while staying translucent.
 
-*Crisp Craft preserves your configured theme font family and never alters H5/H6.*
+*These heading styles preserve your theme's font family and never alter H5/H6. The Journal and Notebook page styles set titles, headings and short quotes in a serif font already on your device.*
 
 ### 3. Quotes & Callouts
 
@@ -139,6 +167,7 @@ Crisp Ecosystem Token (--cs-accent-primary)
 Open **Settings → Crisp Craft**. The interface follows your Obsidian language: English, Simplified Chinese or Traditional Chinese.
 
 - **Global**: Toggle plugin enablement, adjust visual intensity (`Subtle` / `Balanced` / `Rich`), select the accent source used by every component (`Crisp` / `Obsidian` / `Custom`), and pick a custom accent color.
+- **Page style**: Choose `None` / `Cards` / `Journal` / `Notebook`, compact the properties, hide a repeated title.
 - **Divider**: Enable/disable, choose default style (`Wave` / `Minimal` / `Dots` / `Brush` / `Tape` / `Glass`).
 - **Heading**: Enable/disable, select style (`Editorial` / `Clean` / `Marker`).
 - **Quote / Callout**: Enable/disable, select style (`Glass edge` / `Edge` / `Minimal`).

@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 未发布
+
+### Added
+- 新增「整套样式」：卡片、期刊、手帐，选一个就换掉整篇笔记的样子；默认不使用，现有外观不变。
+- 整套样式会一起处理标题区、属性、代码块、列表、高亮、链接和脚注；属性可以收成一行，和笔记名相同的大标题只显示一次。
+- 单篇笔记可以用 `craft` 属性指定样式，如 `craft: 手帐`。
+
+### Fixed
+- 脚注上方不再同时出现细线和装饰分隔线。
+- 主题开启表头吸顶时，表头能正常停在顶部。
+
 ## [0.4.2] - 2026-12-26
 
 ### Changed

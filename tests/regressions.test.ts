@@ -107,7 +107,12 @@ describe("reading view lifetime", () => {
     const { MarkdownView } = await import("./obsidian-mock");
     const view = new MarkdownView();
     view.containerEl.innerHTML = '<div class="markdown-reading-view"><hr></div>';
-    const app = { workspace: { getLeavesOfType: () => [{ view }], on: () => ({}) } };
+    const on = () => ({});
+    const app = {
+      workspace: { getLeavesOfType: () => [{ view }], on },
+      metadataCache: { on, getFileCache: () => null },
+      vault: { on },
+    };
     const plugin = new Plugin(app as never, {} as never);
     await plugin.onload();
     const root = view.containerEl.firstElementChild!;

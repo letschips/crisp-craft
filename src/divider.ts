@@ -14,8 +14,12 @@ export const DIVIDER_STYLES = new Set<DividerStyle>([
 
 const originalAccessibility = new WeakMap<HTMLElement, { role: string | null; orientation: string | null }>();
 
+// Marks a callout that names no style, so a page style can supply its own.
+const UNSTYLED_CLASS = "cc-divider-auto";
+
 const DIVIDER_CALLOUT_CLASSES = [
   "cc-divider-callout",
+  UNSTYLED_CLASS,
   ...[...DIVIDER_STYLES].map((style) => `cc-divider-${style}`),
 ];
 
@@ -78,17 +82,14 @@ function clearCalloutDecoration(callout: HTMLElement): void {
   }
 }
 
-function resolveStyle(
-  callout: HTMLElement,
-  settings: CrispCraftSettings,
-): DividerStyle {
+function namedStyle(callout: HTMLElement): DividerStyle | null {
   const metadata = callout.dataset.calloutMetadata?.trim().toLowerCase();
 
   if (metadata && DIVIDER_STYLES.has(metadata as DividerStyle)) {
     return metadata as DividerStyle;
   }
 
-  return settings.divider.defaultStyle;
+  return null;
 }
 
 export function clearDividerDecorations(el: HTMLElement): void {
@@ -112,6 +113,8 @@ export function decorateDividers(
 
   for (const target of getDecoratorTargets(el)) {
     if (target.tagName === "HR") {
+      // Obsidian opens the footnotes with its own rule; an ornament there reads as an extra section break.
+      if (target.parentElement?.classList.contains("footnotes")) continue;
       if (!target.classList.contains("cc-divider")) target.classList.add("cc-divider");
       continue;
     }
@@ -121,18 +124,20 @@ export function decorateDividers(
       continue;
     }
 
-    const styleClass = `cc-divider-${resolveStyle(target, settings)}`;
+    const named = namedStyle(target);
+    const styleClass = `cc-divider-${named ?? settings.divider.defaultStyle}`;
     if (!target.classList.contains("cc-divider-callout")) originalAccessibility.set(target, {
       role: target.getAttribute("role"),
       orientation: target.getAttribute("aria-orientation"),
     });
     for (const name of DIVIDER_CALLOUT_CLASSES) {
-      if (name !== "cc-divider-callout" && name !== styleClass && target.classList.contains(name)) {
+      if (name !== "cc-divider-callout" && name !== styleClass && name !== UNSTYLED_CLASS && target.classList.contains(name)) {
         target.classList.remove(name);
       }
     }
     if (!target.classList.contains("cc-divider-callout")) target.classList.add("cc-divider-callout");
     if (!target.classList.contains(styleClass)) target.classList.add(styleClass);
+    if (target.classList.contains(UNSTYLED_CLASS) !== (named === null)) target.classList.toggle(UNSTYLED_CLASS, named === null);
     if (target.getAttribute("role") !== "separator") target.setAttribute("role", "separator");
     if (target.getAttribute("aria-orientation") !== "horizontal") target.setAttribute("aria-orientation", "horizontal");
   }

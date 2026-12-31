@@ -17,6 +17,8 @@ import CrispCraftPlugin from "../src/main";
 function createPlugin(views: MarkdownView[] = []): CrispCraftPlugin {
   const leaves = views.map((view) => ({ view }));
   const app = {
+    metadataCache: { on: vi.fn(() => ({})) },
+    vault: { on: vi.fn(() => ({})) },
     workspace: {
       getLeavesOfType: vi.fn(() => leaves),
       on: vi.fn(() => ({})),
@@ -59,6 +61,7 @@ describe("settings normalization", () => {
     expect(DEFAULT_SETTINGS).toEqual({
       schemaVersion: 1,
       enabled: true,
+      page: { preset: "none", compactProperties: true, hideRepeatedTitle: true },
       intensity: "balanced",
       divider: {
         enabled: true,
@@ -115,6 +118,7 @@ describe("settings normalization", () => {
   it("normalizes every nested setting independently", () => {
     const result = normalizeSettings({
       enabled: false,
+      page: { preset: "journal", compactProperties: false, hideRepeatedTitle: false },
       intensity: "rich",
       divider: {
         enabled: false,
@@ -132,6 +136,7 @@ describe("settings normalization", () => {
     expect(result).toEqual({
       schemaVersion: 1,
       enabled: false,
+      page: { preset: "journal", compactProperties: false, hideRepeatedTitle: false },
       intensity: "rich",
       divider: {
         enabled: false,
@@ -303,6 +308,7 @@ describe("settings tab", () => {
       ),
     ).toEqual([
       "全局",
+      "整套样式",
       "分隔线",
       "标题",
       "引用 / Callout",

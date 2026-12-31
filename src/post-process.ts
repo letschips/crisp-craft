@@ -1,5 +1,6 @@
 import { MarkdownRenderChild, type MarkdownPostProcessorContext } from "obsidian";
 import type { CrispCraftSettings } from "./settings";
+import { clearArticleMarks, clearTitleSections, forgetTitleSection, markArticle } from "./article";
 import {
   clearAttachmentDecorations,
   decorateAttachments,
@@ -20,14 +21,17 @@ class SectionLifetime extends MarkdownRenderChild {
     pendingSections.delete(el);
     clearDividerDecorations(el);
     clearAttachmentDecorations(el);
+    clearArticleMarks(el);
+    forgetTitleSection(el);
   }
 }
 
 export function trackRenderedSection(el: HTMLElement, ctx: MarkdownPostProcessorContext): void {
+  if (el.isConnected && !el.closest(".markdown-reading-view")) return;
+  const isTitle = markArticle(el, ctx);
   // Typography, images and tables are CSS-only. Retain just sections whose
   // divider/link classification needs refreshing while the native cache lives.
-  if (el.isConnected && !el.closest(".markdown-reading-view")) return;
-  if (!el.matches(TRACKED_TARGETS) && !el.querySelector(TRACKED_TARGETS)) return;
+  if (!isTitle && !el.matches(TRACKED_TARGETS) && !el.querySelector(TRACKED_TARGETS)) return;
   if (renderedSections.has(el)) return;
   renderedSections.add(el);
   ctx.addChild(new SectionLifetime(el));
@@ -45,6 +49,7 @@ const pendingFrames = new Map<Window, number>();
 export function cancelPendingSections(): void {
   for (const [host, frame] of pendingFrames) host.cancelAnimationFrame(frame);
   pendingFrames.clear();
+  clearTitleSections();
   for (const section of renderedSections) {
     clearDividerDecorations(section);
     clearAttachmentDecorations(section);

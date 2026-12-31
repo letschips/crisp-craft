@@ -342,4 +342,11 @@ describe("Reading View CSS scope", () => {
     attachmentRoot.remove();
     imageRoot.remove();
   });
+
+  it("does not turn tables into scroll boxes, so a theme can pin their headers", () => {
+    const css = fs.readFileSync("styles.css", "utf8");
+    const rule = css.match(/> \.el-table\s+> table \{([^}]*display: table;[^}]*)\}/)?.[1] ?? "";
+    expect(rule).toContain("overflow: clip");
+    expect(rule).not.toMatch(/overflow(-[xy])?: (hidden|auto|scroll)/);
+  });
 });

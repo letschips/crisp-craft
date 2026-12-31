@@ -4,6 +4,7 @@ import {
   decorateAttachments,
 } from "./attachment";
 import { clearDividerDecorations, decorateDividers } from "./divider";
+import { resolvePreset } from "./preset";
 import type { CrispCraftSettings } from "./settings";
 
 const ENABLED_CLASS = "crisp-craft-enabled";
@@ -34,14 +35,23 @@ export function applyRootState(
     "data-cc-intensity": settings.intensity,
     "data-cc-accent-source": settings.divider.accentSource,
   };
-  if (settings.divider.enabled) attributes["data-cc-divider-default"] = settings.divider.defaultStyle;
-  if (settings.heading.enabled) attributes["data-cc-heading-style"] = settings.heading.style;
-  if (settings.quote.enabled) attributes["data-cc-quote-style"] = settings.quote.style;
+  // Under a page style the component attributes stay as on/off gates; the
+  // "preset" value matches none of the per-component styles.
+  const preset = resolvePreset(root, settings.page.preset);
+  const paged = preset !== "none";
+  if (paged) {
+    attributes["data-cc-preset"] = preset;
+    if (settings.page.compactProperties) attributes["data-cc-properties"] = "compact";
+    if (settings.page.hideRepeatedTitle) attributes["data-cc-title"] = "once";
+  }
+  if (settings.divider.enabled) attributes["data-cc-divider-default"] = paged ? "preset" : settings.divider.defaultStyle;
+  if (settings.heading.enabled) attributes["data-cc-heading-style"] = paged ? "preset" : settings.heading.style;
+  if (settings.quote.enabled) attributes["data-cc-quote-style"] = paged ? "preset" : settings.quote.style;
   if (settings.image.enabled) {
-    attributes["data-cc-image-frame"] = settings.image.frame;
+    attributes["data-cc-image-frame"] = paged ? "preset" : settings.image.frame;
     attributes["data-cc-image-rounded"] = String(settings.image.rounded);
   }
-  if (settings.attachment.enabled) attributes["data-cc-attachment-style"] = settings.attachment.style;
+  if (settings.attachment.enabled) attributes["data-cc-attachment-style"] = paged ? "preset" : settings.attachment.style;
   if (settings.table.enabled) attributes["data-cc-table"] = "true";
 
   // Each rendered section shares this root. Avoid invalidating its entire

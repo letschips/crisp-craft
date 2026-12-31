@@ -208,6 +208,8 @@ describe("Reading View root state", () => {
     vi.spyOn(sourceView, "getMode").mockReturnValue("source");
 
     const app = {
+      metadataCache: { on: vi.fn(() => ({})) },
+      vault: { on: vi.fn(() => ({})) },
       workspace: {
         getLeavesOfType: vi.fn(() => [
           { view },
@@ -251,6 +253,8 @@ describe("Reading View root state", () => {
     vi.spyOn(view, "getMode").mockReturnValue("preview");
 
     const app = {
+      metadataCache: { on: vi.fn(() => ({})) },
+      vault: { on: vi.fn(() => ({})) },
       workspace: {
         getLeavesOfType: vi.fn(() => [{ view }]),
       },
@@ -297,6 +301,8 @@ describe("Reading View root state", () => {
     vi.spyOn(view, "getMode").mockReturnValue("preview");
 
     const app = {
+      metadataCache: { on: vi.fn(() => ({})) },
+      vault: { on: vi.fn(() => ({})) },
       workspace: {
         getLeavesOfType: vi.fn(() => [{ view }]),
       },
@@ -338,6 +344,8 @@ describe("Reading View root state", () => {
     vi.spyOn(view, "getMode").mockReturnValue("source");
 
     const app = {
+      metadataCache: { on: vi.fn(() => ({})) },
+      vault: { on: vi.fn(() => ({})) },
       workspace: {
         getLeavesOfType: vi.fn(() => [{ view }]),
       },
@@ -506,7 +514,11 @@ describe("Reading View root state lifecycle", () => {
         return { name };
       }),
     };
-    const app = { workspace };
+    const app = {
+      workspace,
+      metadataCache: { on: workspace.on, getFileCache: () => null },
+      vault: { on: workspace.on },
+    };
     const plugin = new CrispCraftPlugin(app as never, {} as never);
     const registerEvent = vi.fn((eventRef: unknown) => eventRef);
     Object.assign(plugin, { registerEvent });
@@ -520,10 +532,13 @@ describe("Reading View root state lifecycle", () => {
 
     await plugin.onload();
 
-    expect(registerEvent).toHaveBeenCalledTimes(2);
-    expect([...listeners.keys()]).toEqual([
-      "layout-change",
+    expect(registerEvent).toHaveBeenCalledTimes(5);
+    expect([...listeners.keys()].sort()).toEqual([
       "active-leaf-change",
+      "changed",
+      "file-open",
+      "layout-change",
+      "rename",
     ]);
 
     const root = containerEl.querySelector(

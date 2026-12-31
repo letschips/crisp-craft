@@ -227,6 +227,8 @@ describe("divider post processor registration", () => {
   it("registers the rendered-section processor during load", async () => {
     const { section } = createFixture("<hr>");
     const app = {
+      metadataCache: { on: vi.fn(() => ({})) },
+      vault: { on: vi.fn(() => ({})) },
       workspace: {
         getLeavesOfType: vi.fn(() => []),
         on: vi.fn(() => ({})),

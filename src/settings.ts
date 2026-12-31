@@ -7,6 +7,8 @@ import {
 } from "obsidian";
 import { t } from "./i18n";
 
+/** A page style sets every component at once; "none" keeps the per-component styles. */
+export type CraftPreset = "none" | "journal" | "cards" | "notebook";
 export type VisualIntensity = "subtle" | "balanced" | "rich";
 export type DividerStyle =
   | "wave"
@@ -24,6 +26,7 @@ export type AttachmentStyle = "compact" | "soft";
 export interface CrispCraftSettings {
   schemaVersion: 1;
   enabled: boolean;
+  page: { preset: CraftPreset; compactProperties: boolean; hideRepeatedTitle: boolean };
   intensity: VisualIntensity;
   divider: {
     enabled: boolean;
@@ -41,6 +44,9 @@ export interface CrispCraftSettings {
 export const DEFAULT_SETTINGS: CrispCraftSettings = {
   schemaVersion: 1,
   enabled: true,
+  // Obsidian cannot tell a new install from an old one whose settings were never
+  // changed, so an update must not restyle notes by itself.
+  page: { preset: "none", compactProperties: true, hideRepeatedTitle: true },
   intensity: "balanced",
   divider: {
     enabled: true,
@@ -96,6 +102,7 @@ function colorOr(value: unknown, fallback: string): string {
 
 export function normalizeSettings(raw: unknown): CrispCraftSettings {
   const data = asRecord(raw);
+  const page = asRecord(data.page);
   const divider = asRecord(data.divider);
   const heading = asRecord(data.heading);
   const quote = asRecord(data.quote);
@@ -106,6 +113,21 @@ export function normalizeSettings(raw: unknown): CrispCraftSettings {
   return {
     schemaVersion: 1,
     enabled: booleanOr(data.enabled, DEFAULT_SETTINGS.enabled),
+    page: {
+      preset: enumOr(
+        page.preset,
+        ["none", "journal", "cards", "notebook"],
+        DEFAULT_SETTINGS.page.preset,
+      ),
+      compactProperties: booleanOr(
+        page.compactProperties,
+        DEFAULT_SETTINGS.page.compactProperties,
+      ),
+      hideRepeatedTitle: booleanOr(
+        page.hideRepeatedTitle,
+        DEFAULT_SETTINGS.page.hideRepeatedTitle,
+      ),
+    },
     intensity: enumOr(
       data.intensity,
       ["subtle", "balanced", "rich"],
@@ -175,10 +197,11 @@ interface CrispCraftSettingsHost extends Plugin {
   saveSettings(): Promise<void>;
 }
 
-type SettingField =
-  | { key: string; name: string; type: "toggle" }
-  | { key: string; name: string; type: "color" }
-  | { key: string; name: string; type: "dropdown"; options: Record<string, string> };
+type SettingField = { key: string; name: string; desc?: string } & (
+  | { type: "toggle" }
+  | { type: "color" }
+  | { type: "dropdown"; options: Record<string, string> }
+);
 
 interface SettingFieldGroup {
   heading: string;
@@ -219,6 +242,37 @@ function settingGroups(): SettingFieldGroup[] {
           options: { crisp: "Crisp", obsidian: "Obsidian", custom: t("自定义", "Custom") },
         },
         { key: CUSTOM_ACCENT_KEY, type: "color", name: t("自定义强调色", "Custom accent color") },
+      ],
+    },
+    {
+      heading: t("整套样式", "Page style"),
+      fields: [
+        {
+          key: "page.preset",
+          type: "dropdown",
+          name: t("样式", "Style"),
+          desc: t(
+            "选一套后，下面各部件的样式选项不再生效，开关仍然有效。单篇笔记可以用 craft 属性指定：期刊、卡片、手帐或无。",
+            "A page style replaces the component styles below; their switches still apply. A note can pick its own with the craft property: journal, cards, notebook or none.",
+          ),
+          options: {
+            none: t("不使用", "None"),
+            cards: t("卡片（推荐）", "Cards (recommended)"),
+            journal: t("期刊", "Journal"),
+            notebook: t("手帐", "Notebook"),
+          },
+        },
+        {
+          key: "page.compactProperties",
+          type: "toggle",
+          name: t("属性收成一行", "Compact properties"),
+          desc: t("需要添加或删除属性时先关闭。", "Turn off to add or remove properties."),
+        },
+        {
+          key: "page.hideRepeatedTitle",
+          type: "toggle",
+          name: t("隐藏和笔记名相同的大标题", "Hide a heading that repeats the note name"),
+        },
       ],
     },
     {
@@ -334,6 +388,7 @@ export class CrispCraftSettingTab extends PluginSettingTab {
         heading,
         items: fields.map((field) => ({
           name: field.name,
+          desc: field.desc,
           visible: field.key === CUSTOM_ACCENT_KEY ? () => this.usesCustomAccent() : true,
           control:
             field.type === "dropdown"
@@ -376,6 +431,7 @@ export class CrispCraftSettingTab extends PluginSettingTab {
 
   private displayField(field: SettingField): void {
     const setting = new Setting(this.containerEl).setName(field.name);
+    if (field.desc) setting.setDesc(field.desc);
     const value = this.getControlValue(field.key);
     const save = async (next: unknown): Promise<void> => {
       await this.setControlValue(field.key, next);
