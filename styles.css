@@ -1594,12 +1594,13 @@
   --cc-divider-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 4'%3E%3Cpath d='M0 2C40 1.75 66 .8 88 .8S136 1.75 176 2C136 2.25 110 3.2 88 3.2S40 2.25 0 2Z'/%3E%3C/svg%3E");
   --cc-divider-mask-size: min(100%, calc(var(--cc-unit) * 11)) 100%;
 }
+/* Three small rounded cards in a row, the middle one darkest. */
 .markdown-reading-view.crisp-craft-enabled:not(#cc-priority)[data-cc-preset=cards][data-cc-divider-default=preset] :is(hr.cc-divider, .callout.cc-divider-callout.cc-divider-auto) {
-  --cc-divider-height: 4px;
-  --cc-divider-background-color: transparent;
-  --cc-divider-background-image: linear-gradient(var(--cc-divider-muted), var(--cc-divider-muted));
-  --cc-divider-background-size: calc(var(--cc-unit) * 2.8) 4px;
-  --cc-divider-mask-image: none;
+  --cc-divider-height: calc(var(--cc-unit) * 0.625);
+  --cc-divider-background-color: var(--cc-divider-line);
+  --cc-divider-background-image: none;
+  --cc-divider-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 10'%3E%3Crect x='4' y='1' width='12' height='8' rx='2.5' fill-opacity='.38'/%3E%3Crect x='22' y='1' width='12' height='8' rx='2.5'/%3E%3Crect x='40' y='1' width='12' height='8' rx='2.5' fill-opacity='.38'/%3E%3C/svg%3E");
+  --cc-divider-mask-size: min(100%, calc(var(--cc-unit) * 3.5)) 100%;
 }
 /* One pen line that curls into a few loops and runs on. */
 .markdown-reading-view.crisp-craft-enabled:not(#cc-priority)[data-cc-preset=notebook][data-cc-divider-default=preset] :is(hr.cc-divider, .callout.cc-divider-callout.cc-divider-auto) {
