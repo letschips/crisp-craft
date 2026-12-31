@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.6.1] - 2026-12-31
 
 ### Changed
 - 重画期刊和手帐自带的分隔线：期刊是中间略粗、两端收尖的细线，手帐是一笔带圈的手绘线。
